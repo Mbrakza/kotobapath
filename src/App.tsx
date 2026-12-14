@@ -154,7 +154,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFBF7] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <TopNav
         currentPath={pathname}
         mistakeCount={account.mistakes.length}
@@ -218,37 +218,35 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t-2 border-purple-100 bg-white py-6 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 bg-white py-6 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-          <span className="font-semibold text-slate-600">
-            KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4
-          </span>
-          <div className="flex items-center gap-4 font-semibold">
+          <span>KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4</span>
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="hover:text-orange-600 hover:underline"
+              className="hover:text-slate-900 hover:underline"
             >
               Learning Path
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/hiragana')}
-              className="hover:text-purple-700 hover:underline"
+              className="hover:text-slate-900 hover:underline"
             >
               Hiragana
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/katakana')}
-              className="hover:text-orange-600 hover:underline"
+              className="hover:text-slate-900 hover:underline"
             >
               Katakana
             </button>
             <button
               type="button"
               onClick={() => navigate('/account')}
-              className="hover:text-purple-700 hover:underline"
+              className="hover:text-slate-900 hover:underline"
             >
               Status Guest &amp; Sync
             </button>

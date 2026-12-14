@@ -169,7 +169,7 @@ export function StrokeViewer({
                       cx={start.x}
                       cy={start.y}
                       r="6"
-                      fill={isLatest ? '#ea580c' : '#6b21a8'}
+                      fill={isLatest ? '#ea580c' : '#6B1AF6'}
                     />
                     <text
                       x={start.x}

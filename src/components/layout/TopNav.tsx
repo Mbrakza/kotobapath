@@ -28,7 +28,7 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-purple-100 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3 sm:px-6">
         {/* Zone 1: Single text element wordmark */}
         <a
@@ -38,7 +38,7 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
             navigate('/');
             setMobileOpen(false);
           }}
-          className="font-display text-xl font-bold tracking-tight text-purple-700 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-purple-600 rounded"
+          className="font-display text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6B1AF6] rounded"
         >
           KotobaPath
         </a>
@@ -53,9 +53,9 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
                 e.preventDefault();
                 navigate(item.href);
               }}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-purple-700 hover:underline underline-offset-4 ${
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 hover:underline underline-offset-4 ${
                 isActive(item.href)
-                  ? 'text-orange-600 underline decoration-orange-500 decoration-2 underline-offset-4'
+                  ? 'text-[#6B1AF6] underline decoration-[#6B1AF6] decoration-2 underline-offset-4'
                   : 'text-slate-600'
               }`}
             >
@@ -79,7 +79,7 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-xl border-2 border-b-4 border-purple-200 bg-white p-2 text-purple-700 hover:bg-purple-50 active:border-b-2"
+            className="inline-flex md:hidden items-center justify-center rounded-xl border-2 border-b-4 border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50 active:border-b-2"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -87,7 +87,7 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
       </div>
 
       {mobileOpen && (
-        <div className="border-t-2 border-purple-100 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
@@ -100,8 +100,8 @@ export function TopNav({ currentPath, mistakeCount, onOpenSignIn }: TopNavProps)
                 }}
                 className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap ${
                   isActive(item.href)
-                    ? 'bg-orange-50 text-orange-700'
-                    : 'text-slate-700 hover:bg-purple-50 hover:text-purple-700'
+                    ? 'bg-slate-100 text-[#6B1AF6]'
+                    : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 {item.label}

@@ -77,50 +77,9 @@ const KATAKANA_ROWS = [
   { id: 'ext', glyph: 'ティ', label: 'Bunyi Serapan', group: 'ext' },
 ] as const;
 
-const ROW_GROUP_STYLE: Record<
-  string,
-  {
-    active: string;
-    activeSub: string;
-    idle: string;
-    idleGlyph: string;
-  }
-> = {
-  gojuon: {
-    active: 'border-orange-700 bg-orange-500 text-white',
-    activeSub: 'text-orange-50',
-    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
-    idleGlyph: 'text-orange-700',
-  },
-  dakuon: {
-    active: 'border-purple-800 bg-purple-600 text-white',
-    activeSub: 'text-purple-100',
-    idle: 'border-purple-200 bg-purple-50/50 text-slate-800 hover:border-purple-300 hover:bg-purple-50',
-    idleGlyph: 'text-purple-700',
-  },
-  handakuon: {
-    active: 'border-orange-700 bg-orange-500 text-white',
-    activeSub: 'text-orange-50',
-    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
-    idleGlyph: 'text-orange-700',
-  },
-  yoon: {
-    active: 'border-purple-800 bg-purple-600 text-white',
-    activeSub: 'text-purple-100',
-    idle: 'border-purple-200 bg-purple-50/50 text-slate-800 hover:border-purple-300 hover:bg-purple-50',
-    idleGlyph: 'text-purple-700',
-  },
-  ext: {
-    active: 'border-orange-700 bg-orange-500 text-white',
-    activeSub: 'text-orange-50',
-    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
-    idleGlyph: 'text-orange-700',
-  },
-};
-
 const OPTION_BADGE_COLORS = [
   'border-orange-200 bg-orange-50 text-orange-700',
-  'border-purple-200 bg-purple-50 text-purple-700',
+  'border-[#6B1AF6]/25 bg-[#6B1AF6]/8 text-[#6B1AF6]',
 ];
 
 export function DrillPage({
@@ -140,27 +99,17 @@ export function DrillPage({
   const theme = useMemo(() => {
     if (usePurplePrimary) {
       return {
-        titleText: 'text-purple-700',
-        trackBg: 'bg-purple-100',
-        barFill: 'bg-orange-500',
-        cardBorder: 'border-purple-200',
-        promptBox: 'border-purple-200 bg-purple-50/60',
-        promptGlyph: 'text-purple-950',
-        primaryBtn: 'border-purple-800 bg-purple-600 hover:bg-purple-500',
-        activeChip: 'border-purple-800 bg-purple-600 text-white',
-        softBtn: 'border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100',
+        promptBox: 'border-[#6B1AF6]/25 bg-[#6B1AF6]/6',
+        promptGlyph: 'text-slate-900',
+        primaryBtn: 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]',
+        activeChip: 'border-[#5212C2] bg-[#6B1AF6] text-white',
       };
     }
     return {
-      titleText: 'text-orange-700',
-      trackBg: 'bg-purple-100',
-      barFill: 'bg-orange-500',
-      cardBorder: 'border-orange-200',
-      promptBox: 'border-orange-200 bg-orange-50/60',
-      promptGlyph: 'text-orange-950',
+      promptBox: 'border-orange-200 bg-orange-50/70',
+      promptGlyph: 'text-slate-900',
       primaryBtn: 'border-orange-700 bg-orange-500 hover:bg-orange-400',
       activeChip: 'border-orange-700 bg-orange-500 text-white',
-      softBtn: 'border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100',
     };
   }, [usePurplePrimary]);
 
@@ -428,22 +377,22 @@ export function DrillPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Top Session Header */}
+      {/* Top Session Header & Stepper Progress */}
       <div className="flex items-center gap-4">
         <button
           type="button"
           onClick={() => navigate(isMistakeMode ? '/mistakes' : `/study/${slug}`)}
           aria-label={isMistakeMode ? 'Kembali ke daftar salah' : 'Kembali ke materi'}
-          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 active:border-b-2"
+          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 active:border-b-2"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Chunky Progress Bar */}
+        {/* Chunky Stepper Progress Bar */}
         <div className="flex-1">
-          <div className={`h-4 w-full overflow-hidden rounded-full ${theme.trackBg} p-0.5`}>
+          <div className="h-4 w-full overflow-hidden rounded-full bg-slate-200 p-0.5">
             <div
-              className={`h-full rounded-full ${theme.barFill} transition-all duration-300`}
+              className="h-full rounded-full bg-orange-500 transition-all duration-300"
               style={{ width: `${Math.max(progressPercent, questions.length > 0 ? 5 : 0)}%` }}
             />
           </div>
@@ -453,7 +402,7 @@ export function DrillPage({
           type="button"
           onClick={() => setControlsOpen((o) => !o)}
           aria-expanded={controlsOpen}
-          className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-2 text-xs font-bold active:border-b-2 whitespace-nowrap shrink-0 ${theme.softBtn}`}
+          className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap shrink-0"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Atur Kuis</span>
@@ -462,23 +411,20 @@ export function DrillPage({
       </div>
 
       {/* Session Title & Accuracy Meta */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600 tabular-nums">
-        <h1 className={`font-bold ${theme.titleText}`}>{pageTitle}</h1>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 tabular-nums">
+        <h1 className="font-bold text-slate-900">{pageTitle}</h1>
         {questions.length > 0 && !isFinished && (
           <span>
-            Soal {currentIdx + 1}/{questions.length} · Benar{' '}
-            <span className="font-bold text-purple-700">
-              {sessionStats.correct}/{sessionStats.total}
-            </span>
+            Soal {currentIdx + 1}/{questions.length} · Benar {sessionStats.correct}/{sessionStats.total}
           </span>
         )}
       </div>
 
       {/* Collapsible Tofugu-style Control Panel */}
       {controlsOpen && (
-        <section className={`mt-4 rounded-2xl border-2 border-b-4 ${theme.cardBorder} bg-white p-5`}>
+        <section className="mt-4 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5">
           {/* Global toggles */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-purple-100 pb-4">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-4">
             <button
               type="button"
               onClick={() =>
@@ -486,7 +432,7 @@ export function DrillPage({
               }
               className={`btn-tactile rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
                 account.pathConfig.autoPlayAudio
-                  ? 'border-purple-800 bg-purple-600 text-white'
+                  ? 'border-[#5212C2] bg-[#6B1AF6] text-white'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -511,7 +457,7 @@ export function DrillPage({
                 onClick={() => setMistakesOnly((m) => !m)}
                 className={`btn-tactile rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
                   mistakesOnly
-                    ? 'border-purple-800 bg-purple-600 text-white'
+                    ? 'border-[#5212C2] bg-[#6B1AF6] text-white'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -525,7 +471,7 @@ export function DrillPage({
             <div className="mt-4 space-y-4">
               <div>
                 <p className="text-xs font-bold text-slate-700">Mode Input Kuis</p>
-                <div className="mt-2 inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-purple-100 bg-purple-50/60 p-1">
+                <div className="mt-2 inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
                   {[
                     { id: 'romaji-type' as const, label: 'Ketik Romaji' },
                     { id: 'quick-choice' as const, label: 'Pilihan Cepat' },
@@ -539,7 +485,7 @@ export function DrillPage({
                       className={`rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
                         kanaInputStyle === m.id
                           ? `${theme.activeChip} shadow-xs`
-                          : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       {m.label}
@@ -567,7 +513,7 @@ export function DrillPage({
                     <button
                       type="button"
                       onClick={() => setLookAlikeOnly((v) => !v)}
-                      className={lookAlikeOnly ? 'text-purple-700 underline' : 'text-purple-700 hover:underline'}
+                      className={lookAlikeOnly ? 'text-[#6B1AF6] underline' : 'text-[#6B1AF6] hover:underline'}
                     >
                       Preset Huruf Mirip ({lookAlikeOnly ? 'Aktif' : 'Mati'})
                     </button>
@@ -577,26 +523,28 @@ export function DrillPage({
                 <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {rowList.map((row) => {
                     const active = !lookAlikeOnly && selectedRows.includes(row.id);
-                    const style = ROW_GROUP_STYLE[row.group] ?? ROW_GROUP_STYLE.gojuon;
+                    const isPurpleGroup = row.group === 'dakuon' || row.group === 'yoon';
+                    const activeStyle = isPurpleGroup
+                      ? 'border-[#5212C2] bg-[#6B1AF6] text-white'
+                      : 'border-orange-700 bg-orange-500 text-white';
+
                     return (
                       <button
                         key={row.id}
                         type="button"
                         onClick={() => toggleRow(row.id)}
                         className={`btn-tactile flex items-center gap-2.5 rounded-xl border-2 border-b-4 px-3 py-2 text-left active:border-b-2 ${
-                          active ? style.active : style.idle
+                          active
+                            ? activeStyle
+                            : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'
                         }`}
                       >
-                        <span
-                          className={`font-jp text-lg font-bold shrink-0 ${
-                            active ? 'text-white' : style.idleGlyph
-                          }`}
-                        >
+                        <span className="font-jp text-lg font-bold shrink-0">
                           {row.glyph}
                         </span>
                         <span
                           className={`truncate font-mono-tabular text-[11px] font-semibold ${
-                            active ? style.activeSub : 'text-slate-600'
+                            active ? 'text-white/85' : 'text-slate-500'
                           }`}
                         >
                           {row.label}
@@ -671,7 +619,7 @@ export function DrillPage({
 
       {/* Empty State */}
       {questions.length === 0 && (
-        <div className={`mt-8 rounded-2xl border-2 border-b-4 ${theme.cardBorder} bg-white p-10 text-center`}>
+        <div className="mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-10 text-center">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Belum ada soal untuk filter ini
           </h2>
@@ -693,7 +641,7 @@ export function DrillPage({
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-800 hover:bg-purple-100"
+              className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
             >
               Learning Path
             </button>
@@ -703,11 +651,11 @@ export function DrillPage({
 
       {/* Session Finished Summary */}
       {isFinished && (
-        <div className="animate-pop-in mt-8 rounded-2xl border-2 border-b-4 border-purple-300 bg-white p-8 text-center">
+        <div className="animate-pop-in mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-orange-700 bg-orange-500 text-white">
             <Check className="h-7 w-7" />
           </div>
-          <p className="mt-4 text-xs font-bold text-purple-700">Sesi Latihan Selesai</p>
+          <p className="mt-4 text-xs font-bold text-[#6B1AF6]">Sesi Latihan Selesai</p>
           <h2 className="mt-1 font-display text-3xl font-bold text-slate-900 tabular-nums">
             {sessionStats.correct} / {sessionStats.total} Benar (
             {Math.round((sessionStats.correct / Math.max(1, sessionStats.total)) * 100)}%)
@@ -729,7 +677,7 @@ export function DrillPage({
               <button
                 type="button"
                 onClick={() => navigate('/mistakes')}
-                className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-5 py-2.5 text-sm font-bold text-purple-800 hover:bg-purple-100 active:border-b-2 whitespace-nowrap"
+                className="btn-tactile rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap"
               >
                 Lihat Daftar Salah ({account.mistakes.length})
               </button>
@@ -745,7 +693,7 @@ export function DrillPage({
         </div>
       )}
 
-      {/* Active Flashcard Stage */}
+      {/* Active Quiz Card */}
       {currentQuestion && !isFinished && (
         <section
           className={`mt-6 rounded-2xl border-2 border-b-4 bg-white p-6 sm:p-8 transition-colors ${
@@ -753,18 +701,18 @@ export function DrillPage({
               ? 'border-emerald-500'
               : feedback === 'wrong'
               ? 'border-rose-500 animate-shake'
-              : theme.cardBorder
+              : 'border-slate-200'
           }`}
         >
           <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
-              <p className={`text-xs font-bold ${theme.titleText}`}>
+              <p className="text-xs font-bold text-slate-500">
                 {currentQuestion.promptSub || pageTitle}
               </p>
               {account.pathConfig.showHints &&
                 currentQuestion.hintText &&
                 currentQuestion.mode !== 'listening' && (
-                  <p className="mt-1 font-mono-tabular text-xs font-bold text-purple-700">
+                  <p className="mt-1 font-mono-tabular text-xs font-bold text-[#6B1AF6]">
                     Bantuan: {currentQuestion.hintText}
                   </p>
                 )}
@@ -775,7 +723,7 @@ export function DrillPage({
                 type="button"
                 onClick={() => void speakJapanese(currentQuestion.audioText!)}
                 aria-label="Putar audio (R)"
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100 active:border-b-2 whitespace-nowrap shrink-0"
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap shrink-0"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Audio (R)</span>
@@ -789,7 +737,7 @@ export function DrillPage({
               <p className="text-sm font-semibold text-slate-600">
                 Tuliskan huruf {isHiragana ? 'Hiragana' : 'Katakana'} untuk bunyi:
               </p>
-              <p className={`mt-1 font-mono-tabular text-4xl font-bold ${theme.titleText}`}>
+              <p className="mt-1 font-mono-tabular text-4xl font-bold text-slate-900">
                 {kanaObj.romaji}
               </p>
 
@@ -856,7 +804,7 @@ export function DrillPage({
                         currentQuestion.audioText &&
                         void speakJapanese(currentQuestion.audioText)
                       }
-                      className="btn-tactile inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-purple-800 bg-purple-600 px-7 py-4 text-sm font-bold text-white hover:bg-purple-500 active:border-b-2"
+                      className="btn-tactile inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-7 py-4 text-sm font-bold text-white hover:bg-[#7A2FF8] active:border-b-2"
                     >
                       <Volume2 className="h-5 w-5" />
                       <span>Putar Audio Soal</span>
@@ -868,7 +816,7 @@ export function DrillPage({
                     className={`${
                       currentQuestion.prompt.length <= 3
                         ? `flex h-32 min-w-[8.5rem] items-center justify-center rounded-2xl border-2 border-b-4 ${theme.promptBox} px-8`
-                        : 'rounded-2xl border-2 border-orange-100 bg-orange-50/40 px-6 py-4'
+                        : `rounded-2xl border-2 ${theme.promptBox} px-6 py-4`
                     }`}
                   >
                     <p
@@ -912,7 +860,7 @@ export function DrillPage({
                         : 'Ketik romaji lalu tekan Enter...'
                     }
                     aria-label="Kolom jawaban"
-                    className="w-full rounded-xl border-2 border-purple-200 bg-purple-50/30 px-4 py-3.5 text-center font-mono-tabular text-lg font-bold text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none disabled:opacity-80"
+                    className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3.5 text-center font-mono-tabular text-lg font-bold text-slate-900 placeholder:text-slate-400 focus:border-[#6B1AF6] focus:bg-white focus:outline-none disabled:opacity-80"
                   />
                   {feedback === 'idle' && (
                     <button
@@ -932,7 +880,7 @@ export function DrillPage({
                     {currentQuestion.options.map((opt, idx) => {
                       const isCorrectOpt = opt === currentQuestion.correctAnswer;
                       let stateStyle =
-                        'border-purple-200 border-b-4 bg-white text-slate-900 hover:border-orange-400 hover:bg-orange-50/40 active:border-b-2';
+                        'border-slate-200 border-b-4 bg-white text-slate-900 hover:border-[#6B1AF6] hover:bg-[#6B1AF6]/4 active:border-b-2';
                       if (feedback !== 'idle') {
                         if (isCorrectOpt) {
                           stateStyle =
@@ -972,9 +920,9 @@ export function DrillPage({
               {currentQuestion.mode === 'word-builder' && currentQuestion.wordTokens && (
                 <div className="mx-auto max-w-xl space-y-4">
                   {/* Assembled Answer Tray */}
-                  <div className="min-h-[64px] rounded-2xl border-2 border-purple-200 bg-purple-50/40 p-3 flex flex-wrap items-center gap-2">
+                  <div className="min-h-[64px] rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 flex flex-wrap items-center gap-2">
                     {builtTokens.length === 0 ? (
-                      <span className="text-xs font-semibold text-purple-600">
+                      <span className="text-xs font-medium text-slate-400">
                         Ketuk potongan kata di bawah untuk menyusun kalimat...
                       </span>
                     ) : (
@@ -986,7 +934,7 @@ export function DrillPage({
                           onClick={() =>
                             setBuiltTokens((prev) => prev.filter((_, i) => i !== orderIdx))
                           }
-                          className="btn-tactile rounded-xl border-2 border-b-4 border-purple-800 bg-purple-600 px-3.5 py-1.5 font-jp text-sm font-bold text-white hover:bg-rose-500 hover:border-rose-700 active:border-b-2"
+                          className="btn-tactile rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-3.5 py-1.5 font-jp text-sm font-bold text-white hover:bg-rose-500 hover:border-rose-700 active:border-b-2"
                         >
                           {currentQuestion.wordTokens![tokenIndex]}
                         </button>
@@ -1007,7 +955,7 @@ export function DrillPage({
                           className={`btn-tactile rounded-xl border-2 px-4 py-2 font-jp text-sm font-bold ${
                             used
                               ? 'border-slate-200 bg-slate-100 text-transparent select-none'
-                              : 'border-b-4 border-orange-200 bg-orange-50/60 text-slate-900 hover:border-orange-400 hover:bg-orange-100 active:border-b-2'
+                              : 'border-b-4 border-slate-200 bg-white text-slate-900 hover:border-orange-400 hover:bg-orange-50/50 active:border-b-2'
                           }`}
                         >
                           {tok}
@@ -1048,8 +996,8 @@ export function DrillPage({
                 <div
                   className={`animate-pop-in mt-6 rounded-2xl border-2 border-b-4 p-4 sm:p-5 ${
                     feedback === 'correct'
-                      ? 'border-emerald-500 bg-emerald-100/80 text-emerald-950'
-                      : 'border-rose-500 bg-rose-100/80 text-rose-950'
+                      ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
+                      : 'border-rose-500 bg-rose-50 text-rose-950'
                   }`}
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

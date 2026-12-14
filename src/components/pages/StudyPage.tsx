@@ -29,11 +29,6 @@ interface StudyPageProps {
   onToggleHints: () => void;
 }
 
-const KANA_ROW_COLORS = [
-  'border-orange-200 bg-orange-50/50 text-orange-950 hover:border-orange-400',
-  'border-purple-200 bg-purple-50/50 text-purple-950 hover:border-purple-400',
-];
-
 export function StudyPage({
   slug,
   account,
@@ -90,7 +85,7 @@ export function StudyPage({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-purple-700 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 whitespace-nowrap"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Learning Path</span>
@@ -100,7 +95,7 @@ export function StudyPage({
           <button
             type="button"
             onClick={onToggleHints}
-            className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white px-3.5 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-50 active:border-b-2 whitespace-nowrap"
+            className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
           >
             {showHints ? 'Sembunyikan Romaji' : 'Tampilkan Romaji'}
           </button>
@@ -109,7 +104,7 @@ export function StudyPage({
             onClick={() => onToggleStudied(chapter.slug)}
             className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
               isStudied
-                ? 'border-purple-800 bg-purple-600 text-white'
+                ? 'border-[#5212C2] bg-[#6B1AF6] text-white'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -119,25 +114,19 @@ export function StudyPage({
         </div>
       </div>
 
-      {/* Chapter Colorful Header Banner */}
-      <header
-        className={`mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 p-6 md:flex-row md:items-end ${
-          isN5
-            ? 'border-orange-700 bg-orange-500 text-white'
-            : 'border-purple-800 bg-purple-600 text-white'
-        }`}
-      >
+      {/* Clean Chapter Header Card */}
+      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-bold opacity-90">
+          <p className="text-xs font-semibold text-slate-500">
             JLPT {chapter.level} · {chapter.unitTitle}
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold">
+          <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
             {chapter.title}
           </h1>
-          <p className="mt-1.5 font-jp text-sm font-bold opacity-95">
+          <p className="mt-1.5 font-jp text-sm font-bold text-slate-700">
             {chapter.subtitle}
           </p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed opacity-90">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
             {chapter.summary}
           </p>
         </div>
@@ -145,10 +134,10 @@ export function StudyPage({
         <button
           type="button"
           onClick={() => navigate(`/drill/${chapter.slug}`)}
-          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 bg-white px-6 py-3 text-sm font-bold active:border-b-2 whitespace-nowrap shrink-0 ${
+          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-6 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap shrink-0 ${
             isN5
-              ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
-              : 'border-purple-800 text-purple-700 hover:bg-purple-50'
+              ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+              : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
           }`}
         >
           <Play className="h-4 w-4" />
@@ -162,7 +151,7 @@ export function StudyPage({
           <h2 className="font-display text-xl font-bold text-slate-900">
             Kosakata Bab {chapter.number}
           </h2>
-          <span className="text-xs font-semibold text-slate-500 tabular-nums">
+          <span className="text-xs font-medium text-slate-500 tabular-nums">
             {chapter.vocab.length} kosakata inti · klik ikon suara untuk dengar
           </span>
         </div>
@@ -171,20 +160,14 @@ export function StudyPage({
           {chapter.vocab.map((item) => (
             <div
               key={item.id}
-              className={`flex items-start justify-between gap-3 rounded-2xl border-2 border-b-4 bg-white p-4 ${
-                isN5 ? 'border-orange-200/80' : 'border-purple-200/80'
-              }`}
+              className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"
             >
               <div className="flex items-start gap-3">
                 <button
                   type="button"
                   onClick={() => void speakJapanese(item.kana)}
                   aria-label={`Dengar pelafalan ${item.kana}`}
-                  className={`btn-tactile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 active:border-b-2 ${
-                    isN5
-                      ? 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
-                      : 'border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100'
-                  }`}
+                  className="btn-tactile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-slate-200 bg-slate-50 text-slate-700 hover:border-[#6B1AF6] hover:bg-white hover:text-[#6B1AF6] active:border-b-2"
                 >
                   <Volume2 className="h-4 w-4" />
                 </button>
@@ -199,12 +182,12 @@ export function StudyPage({
                       </span>
                     )}
                     {showHints && (
-                      <span className="font-mono-tabular text-xs font-bold text-purple-700">
+                      <span className="font-mono-tabular text-xs font-semibold text-slate-500">
                         {item.romaji}
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-sm font-bold text-slate-800">{item.meaning}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-800">{item.meaning}</p>
                   {item.pos && (
                     <p className="text-xs font-medium text-slate-500">{item.pos}</p>
                   )}
@@ -232,9 +215,9 @@ export function StudyPage({
           {chapter.grammar.map((g, idx) => (
             <div
               key={g.id}
-              className="rounded-2xl border-2 border-b-4 border-purple-200 bg-white p-5 sm:p-6"
+              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
             >
-              <p className="text-xs font-bold text-purple-700 tabular-nums">
+              <p className="text-xs font-bold text-slate-500 tabular-nums">
                 Pola {idx + 1} · {g.title}
               </p>
               <h3 className="mt-1 font-jp text-lg font-bold text-slate-900">
@@ -244,18 +227,18 @@ export function StudyPage({
                 {g.explanation}
               </p>
 
-              <div className="mt-4 space-y-2.5 border-t border-purple-100 pt-4">
+              <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-4">
                 {g.examples.map((ex, eIdx) => (
                   <div
                     key={eIdx}
-                    className="flex items-start justify-between gap-3 rounded-xl border-2 border-orange-100 bg-orange-50/40 p-3.5"
+                    className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5"
                   >
                     <div>
                       <p className="font-jp text-sm font-bold text-slate-900">
                         {ex.jp}
                       </p>
                       {showHints && (
-                        <p className="mt-0.5 font-mono-tabular text-xs font-semibold text-orange-700">
+                        <p className="mt-0.5 font-mono-tabular text-xs font-medium text-slate-500">
                           {ex.romaji}
                         </p>
                       )}
@@ -265,7 +248,7 @@ export function StudyPage({
                       type="button"
                       onClick={() => void speakJapanese(ex.jp)}
                       aria-label="Putar contoh kalimat"
-                      className="btn-tactile rounded-xl border-2 border-b-4 border-orange-200 bg-white p-2 text-orange-700 hover:bg-orange-50 active:border-b-2 shrink-0"
+                      className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-white p-2 text-slate-700 hover:border-[#6B1AF6] hover:text-[#6B1AF6] active:border-b-2 shrink-0"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
@@ -287,16 +270,16 @@ export function StudyPage({
             {chapter.conjugations.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl border-2 border-b-4 border-orange-200 bg-orange-50/40 p-4"
+                className="rounded-2xl border border-slate-200 bg-white p-4"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
-                  <span className="text-orange-700 font-bold">{c.targetForm}</span>
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span>{c.targetForm}</span>
                   <span>{c.meaning}</span>
                 </div>
                 <div className="mt-2 flex items-center gap-2 font-jp text-base font-bold text-slate-900">
                   <span>{c.base}</span>
-                  <span className="text-orange-400">→</span>
-                  <span className="text-purple-700">{c.answer}</span>
+                  <span className="text-slate-400">→</span>
+                  <span className="text-[#6B1AF6]">{c.answer}</span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">{c.note}</p>
               </div>
@@ -306,7 +289,7 @@ export function StudyPage({
       )}
 
       {/* Footer Prev/Next Navigation */}
-      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-purple-100 pt-6">
+      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
         {prevChapter ? (
           <button
             type="button"
@@ -333,7 +316,7 @@ export function StudyPage({
           className={`btn-tactile rounded-xl border-2 border-b-4 px-6 py-2.5 text-sm font-bold text-white active:border-b-2 whitespace-nowrap ${
             isN5
               ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
-              : 'border-purple-800 bg-purple-600 hover:bg-purple-500'
+              : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
           }`}
         >
           Latih Bab {chapter.number} Sekarang
@@ -401,7 +384,7 @@ function KanaStudyView({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-purple-700"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Learning Path</span>
@@ -412,7 +395,7 @@ function KanaStudyView({
           onClick={() => onToggleStudied(script)}
           className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
             isStudied
-              ? 'border-purple-800 bg-purple-600 text-white'
+              ? 'border-[#5212C2] bg-[#6B1AF6] text-white'
               : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -421,21 +404,15 @@ function KanaStudyView({
         </button>
       </div>
 
-      <header
-        className={`mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 p-6 text-white md:flex-row md:items-end ${
-          isHiragana
-            ? 'border-orange-700 bg-orange-500'
-            : 'border-purple-800 bg-purple-600'
-        }`}
-      >
+      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-bold opacity-90">
+          <p className="text-xs font-semibold text-slate-500">
             {isHiragana ? 'Tahap 1 · Aksara Dasar Jepang' : 'Tahap 2 · Aksara Kata Serapan'}
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold">
+          <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
             Materi {isHiragana ? 'Hiragana' : 'Katakana'}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm opacity-90">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600">
             Ketuk tombol huruf mana saja pada tabel untuk mendengar suara dan melihat urutan goresan.
           </p>
         </div>
@@ -443,10 +420,10 @@ function KanaStudyView({
         <button
           type="button"
           onClick={() => navigate(`/drill/${script}`)}
-          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 bg-white px-6 py-3 text-sm font-bold active:border-b-2 whitespace-nowrap shrink-0 ${
+          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-6 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap shrink-0 ${
             isHiragana
-              ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
-              : 'border-purple-800 text-purple-700 hover:bg-purple-50'
+              ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+              : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
           }`}
         >
           <Play className="h-4 w-4" />
@@ -454,10 +431,10 @@ function KanaStudyView({
         </button>
       </header>
 
-      {/* Main Split: Left Tofugu-style Orange/Purple Kana Keycaps + Right Inspector */}
+      {/* Main Split: Left Kana Keycaps + Right Inspector */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-purple-100 bg-white p-1">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
             {[
               { id: 'gojuon' as const, label: '46 Huruf Dasar' },
               { id: 'dakuon' as const, label: 'Dakuon' },
@@ -476,8 +453,8 @@ function KanaStudyView({
                   categoryTab === tab.id
                     ? isHiragana
                       ? 'bg-orange-500 text-white shadow-xs'
-                      : 'bg-purple-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-purple-50 hover:text-purple-900'
+                      : 'bg-[#6B1AF6] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
@@ -486,60 +463,53 @@ function KanaStudyView({
           </div>
 
           <div className="mt-5 space-y-5">
-            {groupedByRow.map((group, rowIdx) => {
-              const tileColor = KANA_ROW_COLORS[rowIdx % KANA_ROW_COLORS.length];
-              return (
-                <div key={group.row} className="rounded-2xl border-2 border-slate-200 bg-white p-4">
-                  <p className="text-xs font-bold text-slate-600">{group.rowLabel}</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
-                    {group.items.map((item) => {
-                      const active = selectedChar.id === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelectChar(item)}
-                          className={`btn-tactile flex flex-col items-center justify-center rounded-xl border-2 border-b-4 py-3 active:border-b-2 ${
-                            active
-                              ? isHiragana
-                                ? 'border-orange-700 bg-orange-500 text-white'
-                                : 'border-purple-800 bg-purple-600 text-white'
-                              : tileColor
+            {groupedByRow.map((group) => (
+              <div key={group.row} className="rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="text-xs font-bold text-slate-500">{group.rowLabel}</p>
+                <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                  {group.items.map((item) => {
+                    const active = selectedChar.id === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectChar(item)}
+                        className={`btn-tactile flex flex-col items-center justify-center rounded-xl border-2 border-b-4 py-3 active:border-b-2 ${
+                          active
+                            ? isHiragana
+                              ? 'border-orange-700 bg-orange-500 text-white'
+                              : 'border-[#5212C2] bg-[#6B1AF6] text-white'
+                            : 'border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="font-jp text-2xl font-bold">{item.char}</span>
+                        <span
+                          className={`mt-1 font-mono-tabular text-xs font-semibold ${
+                            active ? 'text-white/90' : 'text-slate-500'
                           }`}
                         >
-                          <span className="font-jp text-2xl font-bold">{item.char}</span>
-                          <span
-                            className={`mt-1 font-mono-tabular text-xs font-semibold ${
-                              active ? 'text-white/90' : 'opacity-75'
-                            }`}
-                          >
-                            {item.romaji}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                          {item.romaji}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Sticky Right Character Inspector */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-20 overflow-hidden rounded-2xl border-2 border-b-4 border-purple-200 bg-white">
-            <div
-              className={`flex items-start justify-between px-5 py-4 text-white ${
-                isHiragana ? 'bg-orange-500' : 'bg-purple-600'
-              }`}
-            >
+          <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div>
-                <p className="text-xs font-semibold opacity-90">{selectedChar.rowLabel}</p>
+                <p className="text-xs font-medium text-slate-500">{selectedChar.rowLabel}</p>
                 <div className="mt-1 flex items-baseline gap-3">
-                  <span className="font-jp text-4xl font-bold">
+                  <span className="font-jp text-4xl font-bold text-slate-900">
                     {selectedChar.char}
                   </span>
-                  <span className="font-mono-tabular text-lg font-bold opacity-95">
+                  <span className="font-mono-tabular text-lg font-bold text-[#6B1AF6]">
                     {selectedChar.romaji}
                   </span>
                 </div>
@@ -549,23 +519,19 @@ function KanaStudyView({
                 type="button"
                 onClick={() => void speakJapanese(selectedChar.char)}
                 aria-label="Putar audio huruf"
-                className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 bg-white px-3 py-2 text-xs font-bold active:border-b-2 whitespace-nowrap ${
-                  isHiragana
-                    ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
-                    : 'border-purple-800 text-purple-700 hover:bg-purple-50'
-                }`}
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-3 py-2 text-xs font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Audio</span>
               </button>
             </div>
 
-            <div className="p-5">
+            <div className="pt-4">
               <StrokeViewer char={selectedChar.char} strokes={selectedChar.strokes} />
 
               {selectedChar.tip && (
-                <div className="mt-4 rounded-xl border-2 border-orange-200 bg-orange-50/70 p-3 text-xs leading-relaxed text-orange-950">
-                  <span className="font-bold">Catatan: </span>
+                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                  <span className="font-bold text-slate-900">Catatan: </span>
                   {selectedChar.tip}
                 </div>
               )}
@@ -575,7 +541,7 @@ function KanaStudyView({
       </div>
 
       {/* Huruf yang Sering Tertukar */}
-      <section className="mt-12 border-t-2 border-purple-100 pt-8">
+      <section className="mt-12 border-t border-slate-200 pt-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900">
@@ -588,7 +554,7 @@ function KanaStudyView({
           <button
             type="button"
             onClick={() => navigate(`/drill/${script}?preset=lookalike`)}
-            className="btn-tactile rounded-xl border-2 border-b-4 border-purple-800 bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500 active:border-b-2 whitespace-nowrap"
+            className="btn-tactile rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-4 py-2 text-xs font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap"
           >
             Latih Khusus Huruf Mirip
           </button>
@@ -596,18 +562,18 @@ function KanaStudyView({
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {lookAlikes.map((pair) => (
-            <div key={pair.id} className="rounded-2xl border-2 border-b-4 border-purple-200 bg-purple-50/30 p-5">
+            <div key={pair.id} className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-display text-base font-bold text-slate-900">
                   {pair.title}
                 </h3>
-                <div className="flex items-center gap-2 font-jp text-2xl font-bold text-purple-700">
+                <div className="flex items-center gap-2 font-jp text-2xl font-bold text-slate-900">
                   {pair.chars.map((ch) => (
                     <button
                       key={ch}
                       type="button"
                       onClick={() => void speakJapanese(ch)}
-                      className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white px-3 py-1 hover:border-orange-400 active:border-b-2"
+                      className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-slate-50 px-3 py-1 hover:border-[#6B1AF6] hover:text-[#6B1AF6] active:border-b-2"
                       title={`Dengar ${ch}`}
                     >
                       {ch}
@@ -615,7 +581,7 @@ function KanaStudyView({
                   ))}
                 </div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
                 {pair.explanation}
               </p>
             </div>
@@ -625,18 +591,18 @@ function KanaStudyView({
 
       {/* Extra Rules / Loanwords */}
       {script === 'hiragana' ? (
-        <section className="mt-10 border-t-2 border-purple-100 pt-8">
+        <section className="mt-10 border-t border-slate-200 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Aturan Tambahan: Sokuon (っ) &amp; Vokal Panjang
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {HIRAGANA_SPECIAL_RULES.map((rule) => (
-              <div key={rule.title} className="rounded-2xl border-2 border-b-4 border-orange-200 bg-orange-50/40 p-5">
+              <div key={rule.title} className="rounded-2xl border border-slate-200 bg-white p-5">
                 <h3 className="text-sm font-bold text-slate-900">{rule.title}</h3>
-                <p className="mt-1 font-jp text-sm font-bold text-orange-700">
+                <p className="mt-1 font-jp text-sm font-bold text-orange-600">
                   {rule.example}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {rule.description}
                 </p>
               </div>
@@ -644,7 +610,7 @@ function KanaStudyView({
           </div>
         </section>
       ) : (
-        <section className="mt-10 border-t-2 border-purple-100 pt-8">
+        <section className="mt-10 border-t border-slate-200 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Kosakata Serapan Umum di Minna no Nihongo
           </h2>
@@ -652,18 +618,18 @@ function KanaStudyView({
             {KATAKANA_LOANWORDS.map((lw) => (
               <div
                 key={lw.id}
-                className="flex items-center justify-between rounded-2xl border-2 border-b-4 border-purple-200 bg-purple-50/40 p-4"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4"
               >
                 <div>
                   <p className="font-jp text-base font-bold text-slate-900">{lw.katakana}</p>
-                  <p className="font-mono-tabular text-xs font-bold text-purple-700">{lw.romaji}</p>
+                  <p className="font-mono-tabular text-xs font-semibold text-slate-500">{lw.romaji}</p>
                   <p className="mt-1 text-xs text-slate-700">{lw.meaning}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => void speakJapanese(lw.katakana)}
                   aria-label={`Putar ${lw.katakana}`}
-                  className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white p-2 text-purple-700 hover:bg-purple-50 active:border-b-2"
+                  className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-slate-50 p-2 text-slate-700 hover:border-[#6B1AF6] hover:text-[#6B1AF6] active:border-b-2"
                 >
                   <Volume2 className="h-4 w-4" />
                 </button>
