@@ -30,11 +30,8 @@ interface StudyPageProps {
 }
 
 const KANA_ROW_COLORS = [
-  'border-indigo-200 bg-indigo-50/50 text-indigo-950 hover:border-indigo-400',
-  'border-sky-200 bg-sky-50/50 text-sky-950 hover:border-sky-400',
-  'border-teal-200 bg-teal-50/50 text-teal-950 hover:border-teal-400',
-  'border-emerald-200 bg-emerald-50/50 text-emerald-950 hover:border-emerald-400',
-  'border-violet-200 bg-violet-50/50 text-violet-950 hover:border-violet-400',
+  'border-orange-200 bg-orange-50/50 text-orange-950 hover:border-orange-400',
+  'border-purple-200 bg-purple-50/50 text-purple-950 hover:border-purple-400',
 ];
 
 export function StudyPage({
@@ -70,7 +67,7 @@ export function StudyPage({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-indigo-800 bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white"
+          className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white"
         >
           Kembali ke Learning Path
         </button>
@@ -93,7 +90,7 @@ export function StudyPage({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-indigo-700 whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-purple-700 whitespace-nowrap"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Learning Path</span>
@@ -103,7 +100,7 @@ export function StudyPage({
           <button
             type="button"
             onClick={onToggleHints}
-            className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+            className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white px-3.5 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-50 active:border-b-2 whitespace-nowrap"
           >
             {showHints ? 'Sembunyikan Romaji' : 'Tampilkan Romaji'}
           </button>
@@ -112,7 +109,7 @@ export function StudyPage({
             onClick={() => onToggleStudied(chapter.slug)}
             className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
               isStudied
-                ? 'border-emerald-700 bg-emerald-500 text-white'
+                ? 'border-purple-800 bg-purple-600 text-white'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -126,8 +123,8 @@ export function StudyPage({
       <header
         className={`mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 p-6 md:flex-row md:items-end ${
           isN5
-            ? 'border-emerald-700 bg-emerald-500 text-white'
-            : 'border-orange-700 bg-orange-500 text-white'
+            ? 'border-orange-700 bg-orange-500 text-white'
+            : 'border-purple-800 bg-purple-600 text-white'
         }`}
       >
         <div>
@@ -150,8 +147,8 @@ export function StudyPage({
           onClick={() => navigate(`/drill/${chapter.slug}`)}
           className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 bg-white px-6 py-3 text-sm font-bold active:border-b-2 whitespace-nowrap shrink-0 ${
             isN5
-              ? 'border-emerald-800 text-emerald-800 hover:bg-emerald-50'
-              : 'border-orange-800 text-orange-800 hover:bg-orange-50'
+              ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
+              : 'border-purple-800 text-purple-700 hover:bg-purple-50'
           }`}
         >
           <Play className="h-4 w-4" />
@@ -175,7 +172,7 @@ export function StudyPage({
             <div
               key={item.id}
               className={`flex items-start justify-between gap-3 rounded-2xl border-2 border-b-4 bg-white p-4 ${
-                isN5 ? 'border-emerald-100' : 'border-amber-200/80'
+                isN5 ? 'border-orange-200/80' : 'border-purple-200/80'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -185,8 +182,8 @@ export function StudyPage({
                   aria-label={`Dengar pelafalan ${item.kana}`}
                   className={`btn-tactile mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 active:border-b-2 ${
                     isN5
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                      : 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
+                      ? 'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-100'
+                      : 'border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100'
                   }`}
                 >
                   <Volume2 className="h-4 w-4" />
@@ -202,7 +199,7 @@ export function StudyPage({
                       </span>
                     )}
                     {showHints && (
-                      <span className="font-mono-tabular text-xs font-bold text-indigo-700">
+                      <span className="font-mono-tabular text-xs font-bold text-purple-700">
                         {item.romaji}
                       </span>
                     )}
@@ -235,9 +232,9 @@ export function StudyPage({
           {chapter.grammar.map((g, idx) => (
             <div
               key={g.id}
-              className="rounded-2xl border-2 border-b-4 border-indigo-200 bg-white p-5 sm:p-6"
+              className="rounded-2xl border-2 border-b-4 border-purple-200 bg-white p-5 sm:p-6"
             >
-              <p className="text-xs font-bold text-indigo-700 tabular-nums">
+              <p className="text-xs font-bold text-purple-700 tabular-nums">
                 Pola {idx + 1} · {g.title}
               </p>
               <h3 className="mt-1 font-jp text-lg font-bold text-slate-900">
@@ -247,18 +244,18 @@ export function StudyPage({
                 {g.explanation}
               </p>
 
-              <div className="mt-4 space-y-2.5 border-t border-indigo-100 pt-4">
+              <div className="mt-4 space-y-2.5 border-t border-purple-100 pt-4">
                 {g.examples.map((ex, eIdx) => (
                   <div
                     key={eIdx}
-                    className="flex items-start justify-between gap-3 rounded-xl border-2 border-sky-100 bg-sky-50/50 p-3.5"
+                    className="flex items-start justify-between gap-3 rounded-xl border-2 border-orange-100 bg-orange-50/40 p-3.5"
                   >
                     <div>
                       <p className="font-jp text-sm font-bold text-slate-900">
                         {ex.jp}
                       </p>
                       {showHints && (
-                        <p className="mt-0.5 font-mono-tabular text-xs font-semibold text-sky-700">
+                        <p className="mt-0.5 font-mono-tabular text-xs font-semibold text-orange-700">
                           {ex.romaji}
                         </p>
                       )}
@@ -268,7 +265,7 @@ export function StudyPage({
                       type="button"
                       onClick={() => void speakJapanese(ex.jp)}
                       aria-label="Putar contoh kalimat"
-                      className="btn-tactile rounded-xl border-2 border-b-4 border-sky-200 bg-white p-2 text-sky-700 hover:bg-sky-50 active:border-b-2 shrink-0"
+                      className="btn-tactile rounded-xl border-2 border-b-4 border-orange-200 bg-white p-2 text-orange-700 hover:bg-orange-50 active:border-b-2 shrink-0"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
@@ -290,7 +287,7 @@ export function StudyPage({
             {chapter.conjugations.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl border-2 border-b-4 border-amber-200 bg-amber-50/40 p-4"
+                className="rounded-2xl border-2 border-b-4 border-orange-200 bg-orange-50/40 p-4"
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
                   <span className="text-orange-700 font-bold">{c.targetForm}</span>
@@ -299,7 +296,7 @@ export function StudyPage({
                 <div className="mt-2 flex items-center gap-2 font-jp text-base font-bold text-slate-900">
                   <span>{c.base}</span>
                   <span className="text-orange-400">→</span>
-                  <span className="text-indigo-700">{c.answer}</span>
+                  <span className="text-purple-700">{c.answer}</span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">{c.note}</p>
               </div>
@@ -309,7 +306,7 @@ export function StudyPage({
       )}
 
       {/* Footer Prev/Next Navigation */}
-      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-indigo-100 pt-6">
+      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-purple-100 pt-6">
         {prevChapter ? (
           <button
             type="button"
@@ -335,8 +332,8 @@ export function StudyPage({
           onClick={() => navigate(`/drill/${chapter.slug}`)}
           className={`btn-tactile rounded-xl border-2 border-b-4 px-6 py-2.5 text-sm font-bold text-white active:border-b-2 whitespace-nowrap ${
             isN5
-              ? 'border-emerald-700 bg-emerald-500 hover:bg-emerald-400'
-              : 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+              ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+              : 'border-purple-800 bg-purple-600 hover:bg-purple-500'
           }`}
         >
           Latih Bab {chapter.number} Sekarang
@@ -404,7 +401,7 @@ function KanaStudyView({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-indigo-700"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-purple-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Learning Path</span>
@@ -415,7 +412,7 @@ function KanaStudyView({
           onClick={() => onToggleStudied(script)}
           className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
             isStudied
-              ? 'border-emerald-700 bg-emerald-500 text-white'
+              ? 'border-purple-800 bg-purple-600 text-white'
               : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -427,8 +424,8 @@ function KanaStudyView({
       <header
         className={`mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 p-6 text-white md:flex-row md:items-end ${
           isHiragana
-            ? 'border-indigo-800 bg-indigo-600'
-            : 'border-sky-700 bg-sky-500'
+            ? 'border-orange-700 bg-orange-500'
+            : 'border-purple-800 bg-purple-600'
         }`}
       >
         <div>
@@ -448,8 +445,8 @@ function KanaStudyView({
           onClick={() => navigate(`/drill/${script}`)}
           className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 bg-white px-6 py-3 text-sm font-bold active:border-b-2 whitespace-nowrap shrink-0 ${
             isHiragana
-              ? 'border-indigo-800 text-indigo-700 hover:bg-indigo-50'
-              : 'border-sky-700 text-sky-700 hover:bg-sky-50'
+              ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
+              : 'border-purple-800 text-purple-700 hover:bg-purple-50'
           }`}
         >
           <Play className="h-4 w-4" />
@@ -457,10 +454,10 @@ function KanaStudyView({
         </button>
       </header>
 
-      {/* Main Split: Left Tofugu-style Colorful Kana Keycaps + Right Inspector */}
+      {/* Main Split: Left Tofugu-style Orange/Purple Kana Keycaps + Right Inspector */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-indigo-100 bg-white p-1">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-purple-100 bg-white p-1">
             {[
               { id: 'gojuon' as const, label: '46 Huruf Dasar' },
               { id: 'dakuon' as const, label: 'Dakuon' },
@@ -478,9 +475,9 @@ function KanaStudyView({
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                   categoryTab === tab.id
                     ? isHiragana
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-sky-500 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-orange-500 text-white shadow-xs'
+                      : 'bg-purple-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-purple-50 hover:text-purple-900'
                 }`}
               >
                 {tab.label}
@@ -505,8 +502,8 @@ function KanaStudyView({
                           className={`btn-tactile flex flex-col items-center justify-center rounded-xl border-2 border-b-4 py-3 active:border-b-2 ${
                             active
                               ? isHiragana
-                                ? 'border-indigo-800 bg-indigo-600 text-white'
-                                : 'border-sky-700 bg-sky-500 text-white'
+                                ? 'border-orange-700 bg-orange-500 text-white'
+                                : 'border-purple-800 bg-purple-600 text-white'
                               : tileColor
                           }`}
                         >
@@ -530,10 +527,10 @@ function KanaStudyView({
 
         {/* Sticky Right Character Inspector */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-20 overflow-hidden rounded-2xl border-2 border-b-4 border-indigo-200 bg-white">
+          <div className="sticky top-20 overflow-hidden rounded-2xl border-2 border-b-4 border-purple-200 bg-white">
             <div
               className={`flex items-start justify-between px-5 py-4 text-white ${
-                isHiragana ? 'bg-indigo-600' : 'bg-sky-500'
+                isHiragana ? 'bg-orange-500' : 'bg-purple-600'
               }`}
             >
               <div>
@@ -552,7 +549,11 @@ function KanaStudyView({
                 type="button"
                 onClick={() => void speakJapanese(selectedChar.char)}
                 aria-label="Putar audio huruf"
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-indigo-800 bg-white px-3 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50 active:border-b-2 whitespace-nowrap"
+                className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 bg-white px-3 py-2 text-xs font-bold active:border-b-2 whitespace-nowrap ${
+                  isHiragana
+                    ? 'border-orange-800 text-orange-700 hover:bg-orange-50'
+                    : 'border-purple-800 text-purple-700 hover:bg-purple-50'
+                }`}
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Audio</span>
@@ -563,7 +564,7 @@ function KanaStudyView({
               <StrokeViewer char={selectedChar.char} strokes={selectedChar.strokes} />
 
               {selectedChar.tip && (
-                <div className="mt-4 rounded-xl border-2 border-amber-200 bg-amber-50/70 p-3 text-xs leading-relaxed text-amber-950">
+                <div className="mt-4 rounded-xl border-2 border-orange-200 bg-orange-50/70 p-3 text-xs leading-relaxed text-orange-950">
                   <span className="font-bold">Catatan: </span>
                   {selectedChar.tip}
                 </div>
@@ -574,7 +575,7 @@ function KanaStudyView({
       </div>
 
       {/* Huruf yang Sering Tertukar */}
-      <section className="mt-12 border-t-2 border-indigo-100 pt-8">
+      <section className="mt-12 border-t-2 border-purple-100 pt-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900">
@@ -587,7 +588,7 @@ function KanaStudyView({
           <button
             type="button"
             onClick={() => navigate(`/drill/${script}?preset=lookalike`)}
-            className="btn-tactile rounded-xl border-2 border-b-4 border-rose-700 bg-rose-500 px-4 py-2 text-xs font-bold text-white hover:bg-rose-400 active:border-b-2 whitespace-nowrap"
+            className="btn-tactile rounded-xl border-2 border-b-4 border-purple-800 bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-500 active:border-b-2 whitespace-nowrap"
           >
             Latih Khusus Huruf Mirip
           </button>
@@ -595,18 +596,18 @@ function KanaStudyView({
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {lookAlikes.map((pair) => (
-            <div key={pair.id} className="rounded-2xl border-2 border-b-4 border-rose-200 bg-rose-50/30 p-5">
+            <div key={pair.id} className="rounded-2xl border-2 border-b-4 border-purple-200 bg-purple-50/30 p-5">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-display text-base font-bold text-slate-900">
                   {pair.title}
                 </h3>
-                <div className="flex items-center gap-2 font-jp text-2xl font-bold text-rose-700">
+                <div className="flex items-center gap-2 font-jp text-2xl font-bold text-purple-700">
                   {pair.chars.map((ch) => (
                     <button
                       key={ch}
                       type="button"
                       onClick={() => void speakJapanese(ch)}
-                      className="btn-tactile rounded-xl border-2 border-b-4 border-rose-200 bg-white px-3 py-1 hover:border-rose-400 active:border-b-2"
+                      className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white px-3 py-1 hover:border-orange-400 active:border-b-2"
                       title={`Dengar ${ch}`}
                     >
                       {ch}
@@ -624,13 +625,13 @@ function KanaStudyView({
 
       {/* Extra Rules / Loanwords */}
       {script === 'hiragana' ? (
-        <section className="mt-10 border-t-2 border-indigo-100 pt-8">
+        <section className="mt-10 border-t-2 border-purple-100 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Aturan Tambahan: Sokuon (っ) &amp; Vokal Panjang
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {HIRAGANA_SPECIAL_RULES.map((rule) => (
-              <div key={rule.title} className="rounded-2xl border-2 border-b-4 border-amber-200 bg-amber-50/40 p-5">
+              <div key={rule.title} className="rounded-2xl border-2 border-b-4 border-orange-200 bg-orange-50/40 p-5">
                 <h3 className="text-sm font-bold text-slate-900">{rule.title}</h3>
                 <p className="mt-1 font-jp text-sm font-bold text-orange-700">
                   {rule.example}
@@ -643,7 +644,7 @@ function KanaStudyView({
           </div>
         </section>
       ) : (
-        <section className="mt-10 border-t-2 border-indigo-100 pt-8">
+        <section className="mt-10 border-t-2 border-purple-100 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Kosakata Serapan Umum di Minna no Nihongo
           </h2>
@@ -651,18 +652,18 @@ function KanaStudyView({
             {KATAKANA_LOANWORDS.map((lw) => (
               <div
                 key={lw.id}
-                className="flex items-center justify-between rounded-2xl border-2 border-b-4 border-sky-200 bg-sky-50/40 p-4"
+                className="flex items-center justify-between rounded-2xl border-2 border-b-4 border-purple-200 bg-purple-50/40 p-4"
               >
                 <div>
                   <p className="font-jp text-base font-bold text-slate-900">{lw.katakana}</p>
-                  <p className="font-mono-tabular text-xs font-bold text-sky-700">{lw.romaji}</p>
+                  <p className="font-mono-tabular text-xs font-bold text-purple-700">{lw.romaji}</p>
                   <p className="mt-1 text-xs text-slate-700">{lw.meaning}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => void speakJapanese(lw.katakana)}
                   aria-label={`Putar ${lw.katakana}`}
-                  className="btn-tactile rounded-xl border-2 border-b-4 border-sky-200 bg-white p-2 text-sky-700 hover:bg-sky-50 active:border-b-2"
+                  className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-white p-2 text-purple-700 hover:bg-purple-50 active:border-b-2"
                 >
                   <Volume2 className="h-4 w-4" />
                 </button>

@@ -87,42 +87,40 @@ const ROW_GROUP_STYLE: Record<
   }
 > = {
   gojuon: {
-    active: 'border-indigo-800 bg-indigo-600 text-white',
-    activeSub: 'text-indigo-100',
-    idle: 'border-indigo-200 bg-indigo-50/60 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50',
-    idleGlyph: 'text-indigo-700',
+    active: 'border-orange-700 bg-orange-500 text-white',
+    activeSub: 'text-orange-50',
+    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
+    idleGlyph: 'text-orange-700',
   },
   dakuon: {
-    active: 'border-violet-800 bg-violet-600 text-white',
-    activeSub: 'text-violet-100',
-    idle: 'border-violet-200 bg-violet-50/60 text-slate-800 hover:border-violet-300 hover:bg-violet-50',
-    idleGlyph: 'text-violet-700',
+    active: 'border-purple-800 bg-purple-600 text-white',
+    activeSub: 'text-purple-100',
+    idle: 'border-purple-200 bg-purple-50/50 text-slate-800 hover:border-purple-300 hover:bg-purple-50',
+    idleGlyph: 'text-purple-700',
   },
   handakuon: {
-    active: 'border-teal-800 bg-teal-600 text-white',
-    activeSub: 'text-teal-100',
-    idle: 'border-teal-200 bg-teal-50/60 text-slate-800 hover:border-teal-300 hover:bg-teal-50',
-    idleGlyph: 'text-teal-700',
+    active: 'border-orange-700 bg-orange-500 text-white',
+    activeSub: 'text-orange-50',
+    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
+    idleGlyph: 'text-orange-700',
   },
   yoon: {
-    active: 'border-amber-700 bg-amber-500 text-white',
-    activeSub: 'text-amber-50',
-    idle: 'border-amber-200 bg-amber-50/60 text-slate-800 hover:border-amber-300 hover:bg-amber-50',
-    idleGlyph: 'text-amber-700',
+    active: 'border-purple-800 bg-purple-600 text-white',
+    activeSub: 'text-purple-100',
+    idle: 'border-purple-200 bg-purple-50/50 text-slate-800 hover:border-purple-300 hover:bg-purple-50',
+    idleGlyph: 'text-purple-700',
   },
   ext: {
-    active: 'border-sky-700 bg-sky-500 text-white',
-    activeSub: 'text-sky-50',
-    idle: 'border-sky-200 bg-sky-50/60 text-slate-800 hover:border-sky-300 hover:bg-sky-50',
-    idleGlyph: 'text-sky-700',
+    active: 'border-orange-700 bg-orange-500 text-white',
+    activeSub: 'text-orange-50',
+    idle: 'border-orange-200 bg-orange-50/50 text-slate-800 hover:border-orange-300 hover:bg-orange-50',
+    idleGlyph: 'text-orange-700',
   },
 };
 
 const OPTION_BADGE_COLORS = [
-  'border-indigo-200 bg-indigo-50 text-indigo-700',
-  'border-sky-200 bg-sky-50 text-sky-700',
-  'border-emerald-200 bg-emerald-50 text-emerald-700',
-  'border-amber-200 bg-amber-50 text-amber-700',
+  'border-orange-200 bg-orange-50 text-orange-700',
+  'border-purple-200 bg-purple-50 text-purple-700',
 ];
 
 export function DrillPage({
@@ -137,71 +135,34 @@ export function DrillPage({
   const isKana = isHiragana || isKatakana;
   const chapter = !isKana && !isMistakeMode ? getChapterBySlug(slug) : undefined;
 
+  const usePurplePrimary = isKatakana || isMistakeMode || chapter?.level === 'N4';
+
   const theme = useMemo(() => {
-    if (isMistakeMode) {
+    if (usePurplePrimary) {
       return {
-        titleText: 'text-rose-700',
-        trackBg: 'bg-rose-100',
-        barFill: 'bg-rose-500',
-        cardBorder: 'border-rose-200',
-        promptBox: 'border-rose-200 bg-rose-50/70',
-        promptGlyph: 'text-rose-950',
-        primaryBtn: 'border-rose-700 bg-rose-500 hover:bg-rose-400',
-        activeChip: 'border-rose-700 bg-rose-500 text-white',
-        softBtn: 'border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100',
-      };
-    }
-    if (isHiragana) {
-      return {
-        titleText: 'text-indigo-700',
-        trackBg: 'bg-indigo-100',
-        barFill: 'bg-emerald-500',
-        cardBorder: 'border-indigo-200',
-        promptBox: 'border-indigo-200 bg-indigo-50/70',
-        promptGlyph: 'text-indigo-950',
-        primaryBtn: 'border-indigo-800 bg-indigo-600 hover:bg-indigo-500',
-        activeChip: 'border-indigo-700 bg-indigo-600 text-white',
-        softBtn: 'border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100',
-      };
-    }
-    if (isKatakana) {
-      return {
-        titleText: 'text-sky-700',
-        trackBg: 'bg-sky-100',
-        barFill: 'bg-sky-500',
-        cardBorder: 'border-sky-200',
-        promptBox: 'border-sky-200 bg-sky-50/80',
-        promptGlyph: 'text-sky-950',
-        primaryBtn: 'border-sky-700 bg-sky-500 hover:bg-sky-400',
-        activeChip: 'border-sky-700 bg-sky-500 text-white',
-        softBtn: 'border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100',
-      };
-    }
-    if (chapter?.level === 'N4') {
-      return {
-        titleText: 'text-orange-700',
-        trackBg: 'bg-orange-100',
+        titleText: 'text-purple-700',
+        trackBg: 'bg-purple-100',
         barFill: 'bg-orange-500',
-        cardBorder: 'border-orange-200',
-        promptBox: 'border-amber-200 bg-amber-50/80',
-        promptGlyph: 'text-orange-950',
-        primaryBtn: 'border-orange-700 bg-orange-500 hover:bg-orange-400',
-        activeChip: 'border-orange-700 bg-orange-500 text-white',
-        softBtn: 'border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100',
+        cardBorder: 'border-purple-200',
+        promptBox: 'border-purple-200 bg-purple-50/60',
+        promptGlyph: 'text-purple-950',
+        primaryBtn: 'border-purple-800 bg-purple-600 hover:bg-purple-500',
+        activeChip: 'border-purple-800 bg-purple-600 text-white',
+        softBtn: 'border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100',
       };
     }
     return {
-      titleText: 'text-emerald-700',
-      trackBg: 'bg-emerald-100',
-      barFill: 'bg-emerald-500',
-      cardBorder: 'border-emerald-200',
-      promptBox: 'border-emerald-200 bg-emerald-50/70',
-      promptGlyph: 'text-emerald-950',
-      primaryBtn: 'border-emerald-700 bg-emerald-500 hover:bg-emerald-400',
-      activeChip: 'border-emerald-700 bg-emerald-500 text-white',
-      softBtn: 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100',
+      titleText: 'text-orange-700',
+      trackBg: 'bg-purple-100',
+      barFill: 'bg-orange-500',
+      cardBorder: 'border-orange-200',
+      promptBox: 'border-orange-200 bg-orange-50/60',
+      promptGlyph: 'text-orange-950',
+      primaryBtn: 'border-orange-700 bg-orange-500 hover:bg-orange-400',
+      activeChip: 'border-orange-700 bg-orange-500 text-white',
+      softBtn: 'border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100',
     };
-  }, [isMistakeMode, isHiragana, isKatakana, chapter]);
+  }, [usePurplePrimary]);
 
   const initialLookAlike = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
@@ -423,7 +384,7 @@ export function DrillPage({
         <button
           type="button"
           onClick={() => navigate('/path')}
-          className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-indigo-800 bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white"
+          className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white"
         >
           Kembali ke Learning Path
         </button>
@@ -467,13 +428,13 @@ export function DrillPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Duolingo-style Top Session Header */}
+      {/* Top Session Header */}
       <div className="flex items-center gap-4">
         <button
           type="button"
           onClick={() => navigate(isMistakeMode ? '/mistakes' : `/study/${slug}`)}
           aria-label={isMistakeMode ? 'Kembali ke daftar salah' : 'Kembali ke materi'}
-          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-rose-200 bg-white text-rose-600 hover:bg-rose-50 hover:text-rose-700 active:border-b-2"
+          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-purple-200 bg-white text-purple-700 hover:bg-purple-50 active:border-b-2"
         >
           <X className="h-4 w-4" />
         </button>
@@ -506,7 +467,7 @@ export function DrillPage({
         {questions.length > 0 && !isFinished && (
           <span>
             Soal {currentIdx + 1}/{questions.length} · Benar{' '}
-            <span className="font-bold text-emerald-700">
+            <span className="font-bold text-purple-700">
               {sessionStats.correct}/{sessionStats.total}
             </span>
           </span>
@@ -517,7 +478,7 @@ export function DrillPage({
       {controlsOpen && (
         <section className={`mt-4 rounded-2xl border-2 border-b-4 ${theme.cardBorder} bg-white p-5`}>
           {/* Global toggles */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-indigo-100 pb-4">
+          <div className="flex flex-wrap items-center gap-2 border-b border-purple-100 pb-4">
             <button
               type="button"
               onClick={() =>
@@ -525,7 +486,7 @@ export function DrillPage({
               }
               className={`btn-tactile rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
                 account.pathConfig.autoPlayAudio
-                  ? 'border-sky-700 bg-sky-500 text-white'
+                  ? 'border-purple-800 bg-purple-600 text-white'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -537,7 +498,7 @@ export function DrillPage({
               onClick={() => onUpdatePreferences({ showHints: !account.pathConfig.showHints })}
               className={`btn-tactile rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
                 account.pathConfig.showHints
-                  ? 'border-amber-600 bg-amber-400 text-amber-950'
+                  ? 'border-orange-700 bg-orange-500 text-white'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -550,7 +511,7 @@ export function DrillPage({
                 onClick={() => setMistakesOnly((m) => !m)}
                 className={`btn-tactile rounded-xl border-2 border-b-4 px-3 py-1.5 text-xs font-bold active:border-b-2 whitespace-nowrap ${
                   mistakesOnly
-                    ? 'border-rose-700 bg-rose-500 text-white'
+                    ? 'border-purple-800 bg-purple-600 text-white'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -564,7 +525,7 @@ export function DrillPage({
             <div className="mt-4 space-y-4">
               <div>
                 <p className="text-xs font-bold text-slate-700">Mode Input Kuis</p>
-                <div className="mt-2 inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-indigo-100 bg-indigo-50/70 p-1">
+                <div className="mt-2 inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-purple-100 bg-purple-50/60 p-1">
                   {[
                     { id: 'romaji-type' as const, label: 'Ketik Romaji' },
                     { id: 'quick-choice' as const, label: 'Pilihan Cepat' },
@@ -599,14 +560,14 @@ export function DrillPage({
                         setLookAlikeOnly(false);
                         setSelectedRows(rowList.map((r) => r.id));
                       }}
-                      className="text-emerald-700 hover:underline"
+                      className="text-orange-600 hover:underline"
                     >
                       Pilih Semua
                     </button>
                     <button
                       type="button"
                       onClick={() => setLookAlikeOnly((v) => !v)}
-                      className={lookAlikeOnly ? 'text-rose-700 underline' : 'text-rose-600 hover:underline'}
+                      className={lookAlikeOnly ? 'text-purple-700 underline' : 'text-purple-700 hover:underline'}
                     >
                       Preset Huruf Mirip ({lookAlikeOnly ? 'Aktif' : 'Mati'})
                     </button>
@@ -732,7 +693,7 @@ export function DrillPage({
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="btn-tactile rounded-xl border-2 border-b-4 border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-800 hover:bg-sky-100"
+              className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-800 hover:bg-purple-100"
             >
               Learning Path
             </button>
@@ -742,11 +703,11 @@ export function DrillPage({
 
       {/* Session Finished Summary */}
       {isFinished && (
-        <div className="animate-pop-in mt-8 rounded-2xl border-2 border-b-4 border-emerald-400 bg-gradient-to-b from-emerald-50/70 to-white p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-emerald-700 bg-emerald-500 text-white">
+        <div className="animate-pop-in mt-8 rounded-2xl border-2 border-b-4 border-purple-300 bg-white p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-orange-700 bg-orange-500 text-white">
             <Check className="h-7 w-7" />
           </div>
-          <p className="mt-4 text-xs font-bold text-emerald-700">Sesi Latihan Selesai</p>
+          <p className="mt-4 text-xs font-bold text-purple-700">Sesi Latihan Selesai</p>
           <h2 className="mt-1 font-display text-3xl font-bold text-slate-900 tabular-nums">
             {sessionStats.correct} / {sessionStats.total} Benar (
             {Math.round((sessionStats.correct / Math.max(1, sessionStats.total)) * 100)}%)
@@ -759,7 +720,7 @@ export function DrillPage({
             <button
               type="button"
               onClick={buildQuestions}
-              className="btn-tactile inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-emerald-700 bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-400 active:border-b-2 whitespace-nowrap"
+              className="btn-tactile inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2 whitespace-nowrap"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Ulangi Kuis</span>
@@ -768,7 +729,7 @@ export function DrillPage({
               <button
                 type="button"
                 onClick={() => navigate('/mistakes')}
-                className="btn-tactile rounded-xl border-2 border-b-4 border-rose-200 bg-rose-50 px-5 py-2.5 text-sm font-bold text-rose-800 hover:bg-rose-100 active:border-b-2 whitespace-nowrap"
+                className="btn-tactile rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-5 py-2.5 text-sm font-bold text-purple-800 hover:bg-purple-100 active:border-b-2 whitespace-nowrap"
               >
                 Lihat Daftar Salah ({account.mistakes.length})
               </button>
@@ -776,7 +737,7 @@ export function DrillPage({
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="btn-tactile rounded-xl border-2 border-b-4 border-sky-200 bg-sky-50 px-5 py-2.5 text-sm font-bold text-sky-800 hover:bg-sky-100 active:border-b-2 whitespace-nowrap"
+              className="btn-tactile rounded-xl border-2 border-b-4 border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
             >
               Learning Path
             </button>
@@ -803,7 +764,7 @@ export function DrillPage({
               {account.pathConfig.showHints &&
                 currentQuestion.hintText &&
                 currentQuestion.mode !== 'listening' && (
-                  <p className="mt-1 font-mono-tabular text-xs font-bold text-amber-700">
+                  <p className="mt-1 font-mono-tabular text-xs font-bold text-purple-700">
                     Bantuan: {currentQuestion.hintText}
                   </p>
                 )}
@@ -814,7 +775,7 @@ export function DrillPage({
                 type="button"
                 onClick={() => void speakJapanese(currentQuestion.audioText!)}
                 aria-label="Putar audio (R)"
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100 active:border-b-2 whitespace-nowrap shrink-0"
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-purple-200 bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100 active:border-b-2 whitespace-nowrap shrink-0"
               >
                 <Volume2 className="h-4 w-4" />
                 <span>Audio (R)</span>
@@ -895,7 +856,7 @@ export function DrillPage({
                         currentQuestion.audioText &&
                         void speakJapanese(currentQuestion.audioText)
                       }
-                      className="btn-tactile inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-sky-700 bg-sky-500 px-7 py-4 text-sm font-bold text-white hover:bg-sky-400 active:border-b-2"
+                      className="btn-tactile inline-flex items-center gap-2.5 rounded-2xl border-2 border-b-4 border-purple-800 bg-purple-600 px-7 py-4 text-sm font-bold text-white hover:bg-purple-500 active:border-b-2"
                     >
                       <Volume2 className="h-5 w-5" />
                       <span>Putar Audio Soal</span>
@@ -907,7 +868,7 @@ export function DrillPage({
                     className={`${
                       currentQuestion.prompt.length <= 3
                         ? `flex h-32 min-w-[8.5rem] items-center justify-center rounded-2xl border-2 border-b-4 ${theme.promptBox} px-8`
-                        : 'rounded-2xl border-2 border-amber-100 bg-amber-50/40 px-6 py-4'
+                        : 'rounded-2xl border-2 border-orange-100 bg-orange-50/40 px-6 py-4'
                     }`}
                   >
                     <p
@@ -951,12 +912,12 @@ export function DrillPage({
                         : 'Ketik romaji lalu tekan Enter...'
                     }
                     aria-label="Kolom jawaban"
-                    className="w-full rounded-xl border-2 border-indigo-200 bg-indigo-50/40 px-4 py-3.5 text-center font-mono-tabular text-lg font-bold text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none disabled:opacity-80"
+                    className="w-full rounded-xl border-2 border-purple-200 bg-purple-50/30 px-4 py-3.5 text-center font-mono-tabular text-lg font-bold text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none disabled:opacity-80"
                   />
                   {feedback === 'idle' && (
                     <button
                       type="submit"
-                      className="btn-tactile w-full rounded-xl border-2 border-b-4 border-emerald-700 bg-emerald-500 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-400 active:border-b-2"
+                      className="btn-tactile w-full rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-4 py-3 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2"
                     >
                       Periksa Jawaban (Enter)
                     </button>
@@ -971,7 +932,7 @@ export function DrillPage({
                     {currentQuestion.options.map((opt, idx) => {
                       const isCorrectOpt = opt === currentQuestion.correctAnswer;
                       let stateStyle =
-                        'border-indigo-200 border-b-4 bg-white text-slate-900 hover:border-indigo-400 hover:bg-indigo-50/50 active:border-b-2';
+                        'border-purple-200 border-b-4 bg-white text-slate-900 hover:border-orange-400 hover:bg-orange-50/40 active:border-b-2';
                       if (feedback !== 'idle') {
                         if (isCorrectOpt) {
                           stateStyle =
@@ -1011,9 +972,9 @@ export function DrillPage({
               {currentQuestion.mode === 'word-builder' && currentQuestion.wordTokens && (
                 <div className="mx-auto max-w-xl space-y-4">
                   {/* Assembled Answer Tray */}
-                  <div className="min-h-[64px] rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-3 flex flex-wrap items-center gap-2">
+                  <div className="min-h-[64px] rounded-2xl border-2 border-purple-200 bg-purple-50/40 p-3 flex flex-wrap items-center gap-2">
                     {builtTokens.length === 0 ? (
-                      <span className="text-xs font-semibold text-indigo-500">
+                      <span className="text-xs font-semibold text-purple-600">
                         Ketuk potongan kata di bawah untuk menyusun kalimat...
                       </span>
                     ) : (
@@ -1025,7 +986,7 @@ export function DrillPage({
                           onClick={() =>
                             setBuiltTokens((prev) => prev.filter((_, i) => i !== orderIdx))
                           }
-                          className="btn-tactile rounded-xl border-2 border-b-4 border-indigo-700 bg-indigo-600 px-3.5 py-1.5 font-jp text-sm font-bold text-white hover:bg-rose-500 hover:border-rose-700 active:border-b-2"
+                          className="btn-tactile rounded-xl border-2 border-b-4 border-purple-800 bg-purple-600 px-3.5 py-1.5 font-jp text-sm font-bold text-white hover:bg-rose-500 hover:border-rose-700 active:border-b-2"
                         >
                           {currentQuestion.wordTokens![tokenIndex]}
                         </button>
@@ -1046,7 +1007,7 @@ export function DrillPage({
                           className={`btn-tactile rounded-xl border-2 px-4 py-2 font-jp text-sm font-bold ${
                             used
                               ? 'border-slate-200 bg-slate-100 text-transparent select-none'
-                              : 'border-b-4 border-sky-200 bg-sky-50/70 text-slate-900 hover:border-sky-400 hover:bg-sky-100 active:border-b-2'
+                              : 'border-b-4 border-orange-200 bg-orange-50/60 text-slate-900 hover:border-orange-400 hover:bg-orange-100 active:border-b-2'
                           }`}
                         >
                           {tok}
@@ -1073,7 +1034,7 @@ export function DrillPage({
                             .join(' ');
                           submitAnswer(assembled);
                         }}
-                        className="btn-tactile rounded-xl border-2 border-b-4 border-emerald-700 bg-emerald-500 px-6 py-2 text-sm font-bold text-white hover:bg-emerald-400 active:border-b-2 disabled:opacity-40"
+                        className="btn-tactile rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-6 py-2 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2 disabled:opacity-40"
                       >
                         Periksa Kalimat
                       </button>
@@ -1082,7 +1043,7 @@ export function DrillPage({
                 </div>
               )}
 
-              {/* Tactile Duolingo/Tofugu Feedback Banner */}
+              {/* Tactile Feedback Banner (Semantic Green / Red) */}
               {feedback !== 'idle' && (
                 <div
                   className={`animate-pop-in mt-6 rounded-2xl border-2 border-b-4 p-4 sm:p-5 ${

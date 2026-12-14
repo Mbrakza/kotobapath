@@ -12,34 +12,6 @@ type StageFilter = 'all' | 'kana' | 'N5' | 'N4';
 
 const UNIT_THEMES = [
   {
-    banner: 'border-emerald-700 bg-emerald-500 text-white',
-    nodeDefault: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-    btnPrimary: 'border-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white',
-    subtitle: 'text-emerald-700',
-    cardHover: 'hover:border-emerald-300',
-  },
-  {
-    banner: 'border-teal-700 bg-teal-500 text-white',
-    nodeDefault: 'border-teal-300 bg-teal-50 text-teal-900',
-    btnPrimary: 'border-teal-700 bg-teal-500 hover:bg-teal-400 text-white',
-    subtitle: 'text-teal-700',
-    cardHover: 'hover:border-teal-300',
-  },
-  {
-    banner: 'border-sky-700 bg-sky-500 text-white',
-    nodeDefault: 'border-sky-300 bg-sky-50 text-sky-900',
-    btnPrimary: 'border-sky-700 bg-sky-500 hover:bg-sky-400 text-white',
-    subtitle: 'text-sky-700',
-    cardHover: 'hover:border-sky-300',
-  },
-  {
-    banner: 'border-indigo-800 bg-indigo-600 text-white',
-    nodeDefault: 'border-indigo-300 bg-indigo-50 text-indigo-900',
-    btnPrimary: 'border-indigo-800 bg-indigo-600 hover:bg-indigo-500 text-white',
-    subtitle: 'text-indigo-700',
-    cardHover: 'hover:border-indigo-300',
-  },
-  {
     banner: 'border-orange-700 bg-orange-500 text-white',
     nodeDefault: 'border-orange-300 bg-orange-50 text-orange-900',
     btnPrimary: 'border-orange-700 bg-orange-500 hover:bg-orange-400 text-white',
@@ -47,18 +19,11 @@ const UNIT_THEMES = [
     cardHover: 'hover:border-orange-300',
   },
   {
-    banner: 'border-rose-700 bg-rose-500 text-white',
-    nodeDefault: 'border-rose-300 bg-rose-50 text-rose-900',
-    btnPrimary: 'border-rose-700 bg-rose-500 hover:bg-rose-400 text-white',
-    subtitle: 'text-rose-700',
-    cardHover: 'hover:border-rose-300',
-  },
-  {
-    banner: 'border-violet-800 bg-violet-600 text-white',
-    nodeDefault: 'border-violet-300 bg-violet-50 text-violet-900',
-    btnPrimary: 'border-violet-800 bg-violet-600 hover:bg-violet-500 text-white',
-    subtitle: 'text-violet-700',
-    cardHover: 'hover:border-violet-300',
+    banner: 'border-purple-800 bg-purple-600 text-white',
+    nodeDefault: 'border-purple-300 bg-purple-50 text-purple-900',
+    btnPrimary: 'border-purple-800 bg-purple-600 hover:bg-purple-500 text-white',
+    subtitle: 'text-purple-700',
+    cardHover: 'hover:border-purple-300',
   },
 ];
 
@@ -111,9 +76,9 @@ export function PathPage({ account }: PathPageProps) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
       {/* Header & Overall Mastery Bar */}
-      <section className="flex flex-col justify-between gap-6 border-b-2 border-indigo-100 pb-8 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-6 border-b-2 border-purple-100 pb-8 lg:flex-row lg:items-end">
         <div className="flex-1">
-          <p className="text-xs font-bold text-indigo-700">
+          <p className="text-xs font-bold text-purple-700">
             Kurikulum Lengkap · Zero to JLPT N4
           </p>
           <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
@@ -126,11 +91,11 @@ export function PathPage({ account }: PathPageProps) {
           <div className="mt-4 max-w-md">
             <div className="flex items-center justify-between text-xs font-bold text-slate-600 tabular-nums">
               <span>Progres Keseluruhan</span>
-              <span className="text-emerald-700">{totalCompletedNodes} / 52 Tahap ({progressPercent}%)</span>
+              <span className="text-orange-600">{totalCompletedNodes} / 52 Tahap ({progressPercent}%)</span>
             </div>
-            <div className="mt-1.5 h-3.5 w-full overflow-hidden rounded-full bg-indigo-100 p-0.5">
+            <div className="mt-1.5 h-3.5 w-full overflow-hidden rounded-full bg-purple-100 p-0.5">
               <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                className="h-full rounded-full bg-orange-500 transition-all duration-300"
                 style={{ width: `${Math.max(progressPercent, totalCompletedNodes > 0 ? 4 : 0)}%` }}
               />
             </div>
@@ -148,11 +113,11 @@ export function PathPage({ account }: PathPageProps) {
 
       {/* Filter & Search Toolbar */}
       <section className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-indigo-100 bg-white p-1 self-start">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border-2 border-purple-100 bg-white p-1 self-start">
           {[
-            { id: 'all' as StageFilter, label: 'Semua Tahap', active: 'bg-indigo-600 text-white' },
-            { id: 'kana' as StageFilter, label: 'Hiragana & Katakana', active: 'bg-sky-500 text-white' },
-            { id: 'N5' as StageFilter, label: 'Minna I (N5)', active: 'bg-emerald-500 text-white' },
+            { id: 'all' as StageFilter, label: 'Semua Tahap', active: 'bg-purple-600 text-white' },
+            { id: 'kana' as StageFilter, label: 'Hiragana & Katakana', active: 'bg-orange-500 text-white' },
+            { id: 'N5' as StageFilter, label: 'Minna I (N5)', active: 'bg-purple-600 text-white' },
             { id: 'N4' as StageFilter, label: 'Minna II (N4)', active: 'bg-orange-500 text-white' },
           ].map((tab) => (
             <button
@@ -162,7 +127,7 @@ export function PathPage({ account }: PathPageProps) {
               className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                 filter === tab.id
                   ? `${tab.active} shadow-xs`
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  : 'text-slate-600 hover:bg-purple-50 hover:text-purple-900'
               }`}
             >
               {tab.label}
@@ -172,14 +137,14 @@ export function PathPage({ account }: PathPageProps) {
 
         {filter !== 'kana' && (
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-purple-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari bab, pola kalimat, atau topik..."
               aria-label="Cari bab"
-              className="w-full rounded-xl border-2 border-indigo-100 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border-2 border-purple-100 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
             />
           </div>
         )}
@@ -188,12 +153,12 @@ export function PathPage({ account }: PathPageProps) {
       {/* Tahap 1 & 2: Hiragana & Katakana Unit */}
       {(filter === 'all' || filter === 'kana') && !query.trim() && (
         <section className="mt-8">
-          <div className="rounded-2xl border-2 border-b-4 border-indigo-800 bg-indigo-600 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="rounded-2xl border-2 border-b-4 border-purple-800 bg-purple-600 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-bold text-indigo-100">Tahap 1 &amp; 2 · Fondasi Aksara</p>
+              <p className="text-xs font-bold text-purple-100">Tahap 1 &amp; 2 · Fondasi Aksara</p>
               <h2 className="font-display text-xl font-bold">Hiragana &amp; Katakana</h2>
             </div>
-            <span className="text-xs font-semibold text-indigo-100">
+            <span className="text-xs font-semibold text-purple-100">
               Mulai baca &amp; tulis sebelum masuk tata bahasa
             </span>
           </div>
@@ -206,9 +171,9 @@ export function PathPage({ account }: PathPageProps) {
                 stage: 'Tahap 1 · Aksara Asli Jepang',
                 title: 'Hiragana Lengkap',
                 desc: '46 huruf dasar (あ–ん), Dakuon, Handakuon, Yoon, Sokuon, vokal panjang, urutan goresan SVG, dan huruf mirip.',
-                cardTint: 'border-indigo-200 bg-indigo-50/40',
-                glyphDefault: 'border-indigo-700 bg-indigo-600 text-white',
-                btnPrimary: 'border-indigo-800 bg-indigo-600 hover:bg-indigo-500 text-white',
+                cardTint: 'border-orange-200 bg-orange-50/40',
+                glyphDefault: 'border-orange-700 bg-orange-500 text-white',
+                btnPrimary: 'border-orange-700 bg-orange-500 hover:bg-orange-400 text-white',
               },
               {
                 slug: 'katakana',
@@ -216,9 +181,9 @@ export function PathPage({ account }: PathPageProps) {
                 stage: 'Tahap 2 · Aksara Kata Serapan',
                 title: 'Katakana & Kata Serapan',
                 desc: '46 huruf dasar (ア–ン), bunyi serapan (ティ・ファ・ヴァ), preset huruf mirip (シ/ツ, ソ/ン), dan kosakata serapan.',
-                cardTint: 'border-sky-200 bg-sky-50/50',
-                glyphDefault: 'border-sky-700 bg-sky-500 text-white',
-                btnPrimary: 'border-sky-700 bg-sky-500 hover:bg-sky-400 text-white',
+                cardTint: 'border-purple-200 bg-purple-50/40',
+                glyphDefault: 'border-purple-800 bg-purple-600 text-white',
+                btnPrimary: 'border-purple-800 bg-purple-600 hover:bg-purple-500 text-white',
               },
             ].map((kana) => {
               const isRec = recommended === kana.slug;
@@ -230,9 +195,9 @@ export function PathPage({ account }: PathPageProps) {
                   key={kana.slug}
                   className={`flex flex-col justify-between rounded-2xl border-2 border-b-4 p-6 ${
                     isRec
-                      ? 'border-indigo-600 bg-white ring-2 ring-indigo-500/20'
+                      ? 'border-orange-500 bg-white ring-2 ring-orange-400/20'
                       : isDone
-                      ? 'border-emerald-300 bg-emerald-50/30'
+                      ? 'border-purple-300 bg-white'
                       : kana.cardTint
                   }`}
                 >
@@ -241,9 +206,7 @@ export function PathPage({ account }: PathPageProps) {
                       <div className="flex items-center gap-3.5">
                         <div
                           className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-b-4 font-jp text-2xl font-bold ${
-                            isDone
-                              ? 'border-emerald-700 bg-emerald-500 text-white'
-                              : kana.glyphDefault
+                            kana.glyphDefault
                           }`}
                         >
                           {kana.glyph}
@@ -259,7 +222,7 @@ export function PathPage({ account }: PathPageProps) {
                       {isRec ? (
                         <span className="text-xs font-bold text-orange-600">Mulai Di Sini</span>
                       ) : isDone ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-purple-700">
                           <Check className="h-4 w-4" />
                           <span>Aktif</span>
                         </span>
@@ -307,14 +270,14 @@ export function PathPage({ account }: PathPageProps) {
       {filter !== 'kana' && (
         <section className="mt-10 space-y-10">
           {groupedUnits.length === 0 ? (
-            <div className="rounded-2xl border-2 border-indigo-100 bg-white p-10 text-center">
+            <div className="rounded-2xl border-2 border-purple-100 bg-white p-10 text-center">
               <p className="text-sm font-semibold text-slate-700">
                 Tidak ada bab yang cocok dengan pencarian "{query}".
               </p>
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="mt-3 text-xs font-bold text-indigo-700 hover:underline"
+                className="mt-3 text-xs font-bold text-purple-700 hover:underline"
               >
                 Reset Pencarian
               </button>
@@ -329,7 +292,7 @@ export function PathPage({ account }: PathPageProps) {
 
               return (
                 <div key={unit.unitTitle}>
-                  {/* Duolingo-style Colorful Unit Header Banner */}
+                  {/* Alternating Orange & Purple Unit Header Banner */}
                   <div
                     className={`rounded-2xl border-2 border-b-4 px-5 py-4 flex flex-wrap items-center justify-between gap-3 ${theme.banner}`}
                   >
@@ -362,7 +325,7 @@ export function PathPage({ account }: PathPageProps) {
                             isRec
                               ? 'border-orange-500 ring-2 ring-orange-400/25'
                               : isDone
-                              ? 'border-emerald-300'
+                              ? 'border-purple-300'
                               : `border-slate-200 ${theme.cardHover}`
                           }`}
                         >
@@ -372,7 +335,7 @@ export function PathPage({ account }: PathPageProps) {
                                 <span
                                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-b-4 font-mono-tabular text-sm font-bold ${
                                     isDone
-                                      ? 'border-emerald-700 bg-emerald-500 text-white'
+                                      ? 'border-purple-800 bg-purple-600 text-white'
                                       : isRec
                                       ? 'border-orange-700 bg-orange-500 text-white'
                                       : theme.nodeDefault

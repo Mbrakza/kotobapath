@@ -154,7 +154,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-sky-50/50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#FFFBF7] text-slate-900 flex flex-col">
       <TopNav
         currentPath={pathname}
         mistakeCount={account.mistakes.length}
@@ -210,7 +210,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+              className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white"
             >
               Buka Learning Path
             </button>
@@ -218,7 +218,7 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t border-indigo-100 bg-white py-6 text-xs text-slate-500">
+      <footer className="border-t-2 border-purple-100 bg-white py-6 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <span className="font-semibold text-slate-600">
             KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4
@@ -227,28 +227,28 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="hover:text-emerald-700 hover:underline"
+              className="hover:text-orange-600 hover:underline"
             >
               Learning Path
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/hiragana')}
-              className="hover:text-indigo-700 hover:underline"
+              className="hover:text-purple-700 hover:underline"
             >
               Hiragana
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/katakana')}
-              className="hover:text-sky-700 hover:underline"
+              className="hover:text-orange-600 hover:underline"
             >
               Katakana
             </button>
             <button
               type="button"
               onClick={() => navigate('/account')}
-              className="hover:text-amber-700 hover:underline"
+              className="hover:text-purple-700 hover:underline"
             >
               Status Guest &amp; Sync
             </button>

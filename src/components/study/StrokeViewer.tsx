@@ -160,7 +160,7 @@ export function StrokeViewer({
                     <path
                       d={d}
                       fill="none"
-                      stroke={isLatest ? '#4f46e5' : '#0f172a'}
+                      stroke={isLatest ? '#ea580c' : '#0f172a'}
                       strokeWidth="4.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -169,7 +169,7 @@ export function StrokeViewer({
                       cx={start.x}
                       cy={start.y}
                       r="6"
-                      fill={isLatest ? '#4f46e5' : '#334155'}
+                      fill={isLatest ? '#ea580c' : '#6b21a8'}
                     />
                     <text
                       x={start.x}
