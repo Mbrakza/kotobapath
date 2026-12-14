@@ -1,0 +1,6 @@
+{
+  "name": "KotobaPath",
+  "description": "Web app belajar bahasa Jepang interaktif dari nol hingga JLPT N4: Hiragana, Katakana, dan Minna no Nihongo I & II (Bab 1-50).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

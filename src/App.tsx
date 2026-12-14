@@ -1,0 +1,267 @@
+import { useCallback, useEffect, useState } from 'react';
+import { GuestAccountState, MistakeItem, UserPathConfig } from './types/curriculum';
+import { storageAdapter, upsertMistake } from './lib/storage/guestStorage';
+import { navigate, parseRoute, usePathname } from './lib/router';
+import { TopNav } from './components/layout/TopNav';
+import { SignInModal } from './components/auth/SignInModal';
+import { HomePage } from './components/pages/HomePage';
+import { OnboardingPage } from './components/pages/OnboardingPage';
+import { PathPage } from './components/pages/PathPage';
+import { StudyPage } from './components/pages/StudyPage';
+import { DrillPage } from './components/pages/DrillPage';
+import { MistakesPage } from './components/pages/MistakesPage';
+import { AccountPage } from './components/pages/AccountPage';
+
+export default function App() {
+  const pathname = usePathname();
+  const route = parseRoute(pathname);
+
+  const [account, setAccount] = useState<GuestAccountState>(() =>
+    storageAdapter.loadState()
+  );
+  const [signInOpen, setSignInOpen] = useState(false);
+
+  const updateAccount = useCallback(
+    (updater: (prev: GuestAccountState) => GuestAccountState) => {
+      setAccount((prev) => {
+        const next = updater(prev);
+        storageAdapter.saveState(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  useEffect(() => {
+    const onExternalChange = () => {
+      setAccount(storageAdapter.loadState());
+    };
+    window.addEventListener('kotobapath:state-changed', onExternalChange);
+    return () =>
+      window.removeEventListener('kotobapath:state-changed', onExternalChange);
+  }, []);
+
+  const handleCompleteOnboarding = (config: UserPathConfig) => {
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: config,
+    }));
+  };
+
+  const handleToggleStudied = (slug: string) => {
+    updateAccount((prev) => {
+      const exists = prev.progress.studiedSlugs.includes(slug);
+      const studiedSlugs = exists
+        ? prev.progress.studiedSlugs.filter((s) => s !== slug)
+        : [...prev.progress.studiedSlugs, slug];
+      return {
+        ...prev,
+        progress: {
+          ...prev.progress,
+          studiedSlugs,
+        },
+      };
+    });
+  };
+
+  const handleToggleHints = () => {
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: {
+        ...prev.pathConfig,
+        showHints: !prev.pathConfig.showHints,
+      },
+    }));
+  };
+
+  const handleUpdatePreferences = (patch: {
+    showHints?: boolean;
+    autoPlayAudio?: boolean;
+  }) => {
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: {
+        ...prev.pathConfig,
+        ...patch,
+      },
+    }));
+  };
+
+  const handleRecordResult = useCallback(
+    (
+      slug: string,
+      isCorrect: boolean,
+      mistake?: Omit<MistakeItem, 'wrongCount' | 'lastMissedAt'>
+    ) => {
+      updateAccount((prev) => {
+        const existing = prev.progress.drilledSlugs[slug] || {
+          attempts: 0,
+          correct: 0,
+          lastDrilledAt: new Date().toISOString(),
+        };
+        const updatedDrilled = {
+          ...prev.progress.drilledSlugs,
+          [slug]: {
+            attempts: existing.attempts + 1,
+            correct: existing.correct + (isCorrect ? 1 : 0),
+            lastDrilledAt: new Date().toISOString(),
+          },
+        };
+
+        const updatedMistakes =
+          !isCorrect && mistake
+            ? upsertMistake(prev.mistakes, mistake)
+            : prev.mistakes;
+
+        return {
+          ...prev,
+          progress: {
+            ...prev.progress,
+            drilledSlugs: updatedDrilled,
+          },
+          mistakes: updatedMistakes,
+        };
+      });
+    },
+    [updateAccount]
+  );
+
+  const handleRemoveMistake = (id: string) => {
+    updateAccount((prev) => ({
+      ...prev,
+      mistakes: prev.mistakes.filter((m) => m.id !== id),
+    }));
+  };
+
+  const handleClearAllMistakes = () => {
+    updateAccount((prev) => ({
+      ...prev,
+      mistakes: [],
+    }));
+  };
+
+  const handleLinkPreview = (email: string) => {
+    updateAccount((prev) => ({
+      ...prev,
+      mode: 'linked_preview',
+      email,
+    }));
+  };
+
+  const handleResetAll = () => {
+    const fresh = storageAdapter.resetState();
+    setAccount(fresh);
+  };
+
+  return (
+    <div className="min-h-screen bg-sky-50/50 text-slate-900 flex flex-col">
+      <TopNav
+        currentPath={pathname}
+        mistakeCount={account.mistakes.length}
+        onOpenSignIn={() => setSignInOpen(true)}
+      />
+
+      <div className="flex-1">
+        {route.name === 'home' && (
+          <HomePage account={account} onOpenSignIn={() => setSignInOpen(true)} />
+        )}
+        {route.name === 'onboarding' && (
+          <OnboardingPage
+            initialConfig={account.pathConfig}
+            onComplete={handleCompleteOnboarding}
+          />
+        )}
+        {route.name === 'path' && <PathPage account={account} />}
+        {route.name === 'study' && route.slug && (
+          <StudyPage
+            slug={route.slug}
+            account={account}
+            onToggleStudied={handleToggleStudied}
+            onToggleHints={handleToggleHints}
+          />
+        )}
+        {route.name === 'drill' && route.slug && (
+          <DrillPage
+            slug={route.slug}
+            account={account}
+            onRecordResult={handleRecordResult}
+            onUpdatePreferences={handleUpdatePreferences}
+          />
+        )}
+        {route.name === 'mistakes' && (
+          <MistakesPage
+            account={account}
+            onRemoveMistake={handleRemoveMistake}
+            onClearAllMistakes={handleClearAllMistakes}
+          />
+        )}
+        {route.name === 'account' && (
+          <AccountPage
+            account={account}
+            onOpenSignIn={() => setSignInOpen(true)}
+            onResetAll={handleResetAll}
+          />
+        )}
+        {route.name === 'not-found' && (
+          <main className="mx-auto max-w-2xl px-4 py-16 text-center">
+            <h1 className="font-display text-2xl font-bold text-slate-900">
+              Halaman tidak ditemukan
+            </h1>
+            <button
+              type="button"
+              onClick={() => navigate('/path')}
+              className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+            >
+              Buka Learning Path
+            </button>
+          </main>
+        )}
+      </div>
+
+      <footer className="border-t border-indigo-100 bg-white py-6 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+          <span className="font-semibold text-slate-600">
+            KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4
+          </span>
+          <div className="flex items-center gap-4 font-semibold">
+            <button
+              type="button"
+              onClick={() => navigate('/path')}
+              className="hover:text-emerald-700 hover:underline"
+            >
+              Learning Path
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/study/hiragana')}
+              className="hover:text-indigo-700 hover:underline"
+            >
+              Hiragana
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/study/katakana')}
+              className="hover:text-sky-700 hover:underline"
+            >
+              Katakana
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/account')}
+              className="hover:text-amber-700 hover:underline"
+            >
+              Status Guest &amp; Sync
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <SignInModal
+        open={signInOpen}
+        onClose={() => setSignInOpen(false)}
+        account={account}
+        onLinkPreview={handleLinkPreview}
+      />
+    </div>
+  );
+}
