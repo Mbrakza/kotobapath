@@ -24,7 +24,7 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
 
   const current = PREVIEW_KANA[idx];
   const hasOnboarded = account.pathConfig.onboardingCompleted;
-  const isAuthenticated = account.mode === 'authenticated' && Boolean(account.uid);
+  const isProfile = account.mode === 'profile';
 
   const handleCheck = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +52,7 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
       <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col justify-center lg:col-span-7">
           <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-slate-500">
-            Zero to JLPT N4 · {isAuthenticated ? `Akun ${account.displayName}` : 'Mode Guest Aktif'}
+            Zero to JLPT N4 · {isProfile ? `Profil ${account.displayName}` : 'Mode Guest Aktif'}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
@@ -72,7 +72,7 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
               <span>
                 {hasOnboarded
                   ? 'Lanjutkan Learning Path'
-                  : isAuthenticated
+                  : isProfile
                   ? 'Mulai Belajar'
                   : 'Mulai Belajar sebagai Guest'}
               </span>
@@ -87,13 +87,13 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
               Buka Peta Bab 1–50
             </button>
 
-            {!isAuthenticated && (
+            {!isProfile && (
               <button
                 type="button"
                 onClick={onOpenSignIn}
                 className="px-2 text-sm font-semibold text-slate-600 hover:text-[#6B1AF6] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Masuk / Daftar dengan Google
+                Buat Profil / Masuk
               </button>
             )}
           </div>

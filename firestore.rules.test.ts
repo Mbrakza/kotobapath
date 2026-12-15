@@ -20,8 +20,8 @@ export const DIRTY_DOZEN_PAYLOADS = [
     expected: 'PERMISSION_DENIED',
   },
   {
-    name: '3. Unverified email write on /users/uid1',
-    auth: { uid: 'uid1', email_verified: false },
+    name: '3. Anonymous provider write on /users/uid1',
+    auth: { uid: 'uid1', firebase: { sign_in_provider: 'anonymous' } },
     path: '/users/uid1',
     operation: 'create',
     expected: 'PERMISSION_DENIED',

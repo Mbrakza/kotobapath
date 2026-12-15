@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, User, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navigate } from '../../lib/router';
 import { GuestAccountState } from '../../types/curriculum';
 
@@ -13,8 +13,8 @@ interface TopNavProps {
 export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: TopNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isAuthenticated = account.mode === 'authenticated' && Boolean(account.uid);
-  const shortName = account.displayName.split(' ')[0] || 'Akun';
+  const isProfile = account.mode === 'profile';
+  const shortName = account.displayName.split(' ')[0] || 'Profil';
 
   const navItems = [
     { label: 'Alur Belajar', href: '/path' },
@@ -68,24 +68,15 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          {isAuthenticated ? (
+          {isProfile ? (
             <button
               type="button"
               onClick={() => navigate('/account')}
               className="btn-tactile hidden sm:inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap shrink-0"
             >
-              {account.photoURL ? (
-                <img
-                  src={account.photoURL}
-                  alt={account.displayName}
-                  referrerPolicy="no-referrer"
-                  className="h-5 w-5 rounded-full object-cover"
-                />
-              ) : (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[10px] font-bold text-white">
-                  <User className="h-3 w-3" />
-                </span>
-              )}
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6B1AF6] text-[10px] font-bold text-white">
+                {shortName.charAt(0).toUpperCase()}
+              </span>
               <span>{shortName}</span>
             </button>
           ) : (
@@ -94,7 +85,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
               onClick={onOpenSignIn}
               className="btn-tactile hidden sm:inline-flex items-center justify-center rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap shrink-0"
             >
-              Masuk / Daftar
+              Masuk / Buat Profil
             </button>
           )}
 
@@ -131,7 +122,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
                 {item.label}
               </a>
             ))}
-            {isAuthenticated ? (
+            {isProfile ? (
               <button
                 type="button"
                 onClick={() => {
@@ -140,7 +131,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
                 }}
                 className="btn-tactile mt-2 w-full rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
               >
-                Akun ({shortName})
+                Profil ({shortName})
               </button>
             ) : (
               <button
@@ -151,7 +142,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
                 }}
                 className="btn-tactile mt-2 w-full rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap"
               >
-                Masuk / Daftar dengan Google
+                Masuk / Buat Profil
               </button>
             )}
           </nav>

@@ -154,11 +154,8 @@ export interface GamificationState {
 
 export interface GuestAccountState {
   sessionId: string;
-  uid?: string;
-  mode: 'guest' | 'authenticated';
+  mode: 'guest' | 'profile';
   displayName: string;
-  email?: string;
-  photoURL?: string;
   createdAt: string;
   pathConfig: UserPathConfig;
   progress: ProgressStats;

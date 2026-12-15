@@ -1,27 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { GuestAccountState, MistakeItem, UserPathConfig } from './types/curriculum';
 import {
   createDefaultState,
+  createProfileFromState,
+  getTrackPathConfig,
+  LearningTrackChoice,
   storageAdapter,
   upsertMistake,
 } from './lib/storage/guestStorage';
 import { navigate, parseRoute, usePathname } from './lib/router';
-import {
-  auth,
-  onAuthStateChanged,
-  signOutFirebase,
-  testFirestoreConnection,
-} from './lib/firebase/client';
-import {
-  clearMistakesInCloud,
-  deleteMistakeFromCloud,
-  loadAndMergeCloudAccount,
-  resetUserProgressInCloud,
-  syncDrilledSlugsToCloud,
-  syncPathConfigToCloud,
-  syncStudiedSlugsToCloud,
-  upsertMistakeToCloud,
-} from './lib/firebase/userSync';
 import { TopNav } from './components/layout/TopNav';
 import { SignInModal } from './components/auth/SignInModal';
 import { HomePage } from './components/pages/HomePage';
@@ -57,11 +44,14 @@ export default function App() {
   const [account, setAccount] = useState<GuestAccountState>(() =>
     storageAdapter.loadState()
   );
-  const [authReady, setAuthReady] = useState(false);
-  const [signInOpen, setSignInOpen] = useState(false);
-  const [isWelcomePrompt, setIsWelcomePrompt] = useState(false);
-  const accountRef = useRef<GuestAccountState>(account);
-  accountRef.current = account;
+  const [signInOpen, setSignInOpen] = useState<boolean>(() => {
+    const initial = storageAdapter.loadState();
+    return initial.mode === 'guest' && !hasDismissedWelcomePrompt();
+  });
+  const [isWelcomePrompt, setIsWelcomePrompt] = useState<boolean>(() => {
+    const initial = storageAdapter.loadState();
+    return initial.mode === 'guest' && !hasDismissedWelcomePrompt();
+  });
 
   const updateAccount = useCallback(
     (updater: (prev: GuestAccountState) => GuestAccountState) => {
@@ -73,39 +63,6 @@ export default function App() {
     },
     []
   );
-
-  // Boot Firestore connection check & Auth readiness gate
-  useEffect(() => {
-    void testFirestoreConnection();
-
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        // Already logged in -> never show welcome popup
-        setIsWelcomePrompt(false);
-        setSignInOpen(false);
-        try {
-          const merged = await loadAndMergeCloudAccount(
-            firebaseUser,
-            accountRef.current
-          );
-          setAccount(merged);
-          storageAdapter.saveState(merged);
-        } catch (err) {
-          console.error('Failed to sync cloud account on auth change:', err);
-        } finally {
-          setAuthReady(true);
-        }
-      } else {
-        setAuthReady(true);
-        if (!hasDismissedWelcomePrompt()) {
-          setIsWelcomePrompt(true);
-          setSignInOpen(true);
-        }
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
 
   useEffect(() => {
     const onExternalChange = () => {
@@ -135,26 +92,48 @@ export default function App() {
     setSignInOpen(false);
   };
 
-  const handleSignOut = async () => {
-    try {
-      await signOutFirebase();
-      const guestFresh = createDefaultState();
-      storageAdapter.saveState(guestFresh);
-      setAccount(guestFresh);
-      markWelcomePromptDismissed();
-    } catch (err) {
-      console.error('Failed to sign out:', err);
-    }
+  const handleCreateProfile = (name: string, track: LearningTrackChoice) => {
+    const nextProfile = createProfileFromState(account, name, track);
+    setAccount(nextProfile);
+    markWelcomePromptDismissed();
+    setIsWelcomePrompt(false);
+    setSignInOpen(false);
+  };
+
+  const handleSelectSavedProfile = (profile: GuestAccountState) => {
+    const activated: GuestAccountState = {
+      ...profile,
+      mode: 'profile',
+    };
+    storageAdapter.saveState(activated);
+    setAccount(activated);
+    markWelcomePromptDismissed();
+    setIsWelcomePrompt(false);
+    setSignInOpen(false);
+  };
+
+  const handleUpdateProfile = (name: string, track: LearningTrackChoice) => {
+    updateAccount((prev) => ({
+      ...prev,
+      mode: 'profile',
+      displayName: name.trim().slice(0, 50) || prev.displayName,
+      pathConfig: getTrackPathConfig(track, prev.pathConfig),
+    }));
+  };
+
+  const handleSignOut = () => {
+    // Save current profile snapshot (handled automatically on save), then switch active state to Guest.
+    const guestFresh = createDefaultState();
+    storageAdapter.saveState(guestFresh);
+    setAccount(guestFresh);
+    markWelcomePromptDismissed();
   };
 
   const handleCompleteOnboarding = (config: UserPathConfig) => {
-    updateAccount((prev) => {
-      const next = { ...prev, pathConfig: config };
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void syncPathConfigToCloud(prev.uid, config);
-      }
-      return next;
-    });
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: config,
+    }));
   };
 
   const handleToggleStudied = (slug: string) => {
@@ -163,10 +142,6 @@ export default function App() {
       const studiedSlugs = exists
         ? prev.progress.studiedSlugs.filter((s) => s !== slug)
         : [...prev.progress.studiedSlugs, slug];
-
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void syncStudiedSlugsToCloud(prev.uid, studiedSlugs);
-      }
 
       return {
         ...prev,
@@ -179,38 +154,26 @@ export default function App() {
   };
 
   const handleToggleHints = () => {
-    updateAccount((prev) => {
-      const nextConfig = {
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: {
         ...prev.pathConfig,
         showHints: !prev.pathConfig.showHints,
-      };
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void syncPathConfigToCloud(prev.uid, nextConfig);
-      }
-      return {
-        ...prev,
-        pathConfig: nextConfig,
-      };
-    });
+      },
+    }));
   };
 
   const handleUpdatePreferences = (patch: {
     showHints?: boolean;
     autoPlayAudio?: boolean;
   }) => {
-    updateAccount((prev) => {
-      const nextConfig = {
+    updateAccount((prev) => ({
+      ...prev,
+      pathConfig: {
         ...prev.pathConfig,
         ...patch,
-      };
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void syncPathConfigToCloud(prev.uid, nextConfig);
-      }
-      return {
-        ...prev,
-        pathConfig: nextConfig,
-      };
-    });
+      },
+    }));
   };
 
   const handleRecordResult = useCallback(
@@ -239,16 +202,6 @@ export default function App() {
             ? upsertMistake(prev.mistakes, mistake)
             : prev.mistakes;
 
-        if (prev.mode === 'authenticated' && prev.uid) {
-          void syncDrilledSlugsToCloud(prev.uid, updatedDrilled);
-          if (!isCorrect && mistake) {
-            const savedMistake = updatedMistakes.find((m) => m.id === mistake.id);
-            if (savedMistake) {
-              void upsertMistakeToCloud(prev.uid, savedMistake);
-            }
-          }
-        }
-
         return {
           ...prev,
           progress: {
@@ -263,54 +216,21 @@ export default function App() {
   );
 
   const handleRemoveMistake = (id: string) => {
-    updateAccount((prev) => {
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void deleteMistakeFromCloud(prev.uid, id);
-      }
-      return {
-        ...prev,
-        mistakes: prev.mistakes.filter((m) => m.id !== id),
-      };
-    });
+    updateAccount((prev) => ({
+      ...prev,
+      mistakes: prev.mistakes.filter((m) => m.id !== id),
+    }));
   };
 
   const handleClearAllMistakes = () => {
-    updateAccount((prev) => {
-      if (prev.mode === 'authenticated' && prev.uid) {
-        void clearMistakesInCloud(
-          prev.uid,
-          prev.mistakes.map((m) => m.id)
-        );
-      }
-      return {
-        ...prev,
-        mistakes: [],
-      };
-    });
+    updateAccount((prev) => ({
+      ...prev,
+      mistakes: [],
+    }));
   };
 
   const handleResetAll = () => {
-    const prev = accountRef.current;
     const fresh = storageAdapter.resetState();
-    if (prev.mode === 'authenticated' && prev.uid) {
-      const preservedAuthState: GuestAccountState = {
-        ...fresh,
-        sessionId: prev.sessionId,
-        uid: prev.uid,
-        mode: 'authenticated',
-        displayName: prev.displayName,
-        email: prev.email,
-        photoURL: prev.photoURL,
-      };
-      storageAdapter.saveState(preservedAuthState);
-      setAccount(preservedAuthState);
-      void resetUserProgressInCloud(
-        prev.uid,
-        preservedAuthState,
-        prev.mistakes.map((m) => m.id)
-      );
-      return;
-    }
     setAccount(fresh);
   };
 
@@ -361,7 +281,8 @@ export default function App() {
           <AccountPage
             account={account}
             onOpenSignIn={handleOpenManualSignIn}
-            onSignOut={() => void handleSignOut()}
+            onUpdateProfile={handleUpdateProfile}
+            onSignOut={handleSignOut}
             onResetAll={handleResetAll}
           />
         )}
@@ -413,21 +334,21 @@ export default function App() {
               onClick={() => navigate('/account')}
               className="hover:text-slate-900 transition-colors"
             >
-              Akun &amp; Sync
+              Profil &amp; Progres
             </button>
           </div>
         </div>
       </footer>
 
-      {authReady && (
-        <SignInModal
-          open={signInOpen}
-          isWelcomePrompt={isWelcomePrompt}
-          onClose={handleCloseSignInModal}
-          onContinueAsGuest={handleContinueAsGuest}
-          account={account}
-        />
-      )}
+      <SignInModal
+        open={signInOpen}
+        isWelcomePrompt={isWelcomePrompt}
+        onClose={handleCloseSignInModal}
+        onCreateProfile={handleCreateProfile}
+        onSelectSavedProfile={handleSelectSavedProfile}
+        onContinueAsGuest={handleContinueAsGuest}
+        account={account}
+      />
     </div>
   );
 }

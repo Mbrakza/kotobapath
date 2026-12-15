@@ -6,6 +6,9 @@ import {
 } from '../../types/curriculum';
 
 const STORAGE_KEY = 'kotobapath_guest_state_v1';
+const PROFILES_STORAGE_KEY = 'kotobapath_profiles_v1';
+
+export type LearningTrackChoice = 'zero_to_n5' | 'n5_to_n4';
 
 export interface StorageAdapter {
   loadState(): GuestAccountState;
@@ -13,8 +16,8 @@ export interface StorageAdapter {
   resetState(): GuestAccountState;
 }
 
-function generateSessionId(): string {
-  return `guest_${Math.random().toString(36).slice(2, 10)}`;
+function generateSessionId(prefix = 'guest'): string {
+  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
 export function getLocalDateKey(date = new Date()): string {
@@ -39,7 +42,7 @@ export function createDefaultGamification(): GamificationState {
 
 export function createDefaultState(): GuestAccountState {
   return {
-    sessionId: generateSessionId(),
+    sessionId: generateSessionId('guest'),
     mode: 'guest',
     displayName: 'Pembelajar Guest',
     createdAt: new Date().toISOString(),
@@ -61,6 +64,153 @@ export function createDefaultState(): GuestAccountState {
   };
 }
 
+export function getTrackPathConfig(
+  track: LearningTrackChoice,
+  existing?: Partial<UserPathConfig>
+): UserPathConfig {
+  if (track === 'n5_to_n4') {
+    return {
+      onboardingCompleted: true,
+      startingPoint: 'kana_done',
+      targetFocus: 'n4',
+      showHints: existing?.showHints ?? true,
+      autoPlayAudio: existing?.autoPlayAudio ?? true,
+      recommendedSlug: 'n4-bab-26',
+    };
+  }
+  return {
+    onboardingCompleted: true,
+    startingPoint: 'zero',
+    targetFocus: 'n5',
+    showHints: existing?.showHints ?? true,
+    autoPlayAudio: existing?.autoPlayAudio ?? true,
+    recommendedSlug: 'hiragana',
+  };
+}
+
+export function getTrackLabel(config: UserPathConfig): string {
+  if (config.targetFocus === 'n4') return 'Target N5 → JLPT N4';
+  if (config.targetFocus === 'n5') return 'Target 0 → JLPT N5';
+  return 'Belajar Bebas (N5–N4)';
+}
+
+function normalizeLoadedState(parsed: Partial<GuestAccountState>): GuestAccountState {
+  const defaults = createDefaultState();
+  const today = getLocalDateKey();
+  const rawGami = {
+    ...defaults.gamification,
+    ...(parsed.gamification || {}),
+  };
+  if (rawGami.dailyDate !== today) {
+    rawGami.dailyCount = 0;
+    rawGami.dailyDate = today;
+  }
+
+  const rawMode = parsed.mode as string | undefined;
+  const normalizedMode: 'guest' | 'profile' =
+    rawMode === 'profile' || rawMode === 'authenticated' ? 'profile' : 'guest';
+
+  return {
+    ...defaults,
+    ...parsed,
+    mode: normalizedMode,
+    displayName:
+      parsed.displayName && parsed.displayName.trim()
+        ? parsed.displayName.trim()
+        : normalizedMode === 'profile'
+        ? 'Pembelajar'
+        : defaults.displayName,
+    pathConfig: {
+      ...defaults.pathConfig,
+      ...(parsed.pathConfig || {}),
+    },
+    progress: {
+      ...defaults.progress,
+      ...(parsed.progress || {}),
+      studiedSlugs: parsed.progress?.studiedSlugs || [],
+      drilledSlugs: parsed.progress?.drilledSlugs || {},
+      masteredKanaIds: parsed.progress?.masteredKanaIds || [],
+    },
+    mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+    gamification: rawGami,
+  };
+}
+
+export function loadSavedProfiles(): GuestAccountState[] {
+  try {
+    const raw = window.localStorage.getItem(PROFILES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item): item is Partial<GuestAccountState> => Boolean(item && typeof item === 'object'))
+      .map((item) => ({
+        ...normalizeLoadedState(item),
+        mode: 'profile' as const,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function upsertSavedProfile(profile: GuestAccountState): void {
+  if (profile.mode !== 'profile') return;
+  try {
+    const existing = loadSavedProfiles();
+    const idx = existing.findIndex((p) => p.sessionId === profile.sessionId);
+    const next = idx >= 0
+      ? existing.map((p, i) => (i === idx ? profile : p))
+      : [profile, ...existing];
+    window.localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(next.slice(0, 12)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function removeSavedProfile(sessionId: string): GuestAccountState[] {
+  try {
+    const next = loadSavedProfiles().filter((p) => p.sessionId !== sessionId);
+    window.localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(next));
+    return next;
+  } catch {
+    return [];
+  }
+}
+
+export function createProfileFromState(
+  current: GuestAccountState,
+  name: string,
+  track: LearningTrackChoice
+): GuestAccountState {
+  const trimmedName = name.trim().slice(0, 50) || 'Pembelajar';
+  const nextPath = getTrackPathConfig(track, current.pathConfig);
+
+  // If currently in guest mode, carry over any local guest progress into the new profile.
+  if (current.mode === 'guest') {
+    const nextProfile: GuestAccountState = {
+      ...current,
+      sessionId: generateSessionId('profile'),
+      mode: 'profile',
+      displayName: trimmedName,
+      pathConfig: nextPath,
+    };
+    storageAdapter.saveState(nextProfile);
+    return nextProfile;
+  }
+
+  // If already in a profile, create a fresh profile with that name & target.
+  const fresh = createDefaultState();
+  const nextProfile: GuestAccountState = {
+    ...fresh,
+    sessionId: generateSessionId('profile'),
+    mode: 'profile',
+    displayName: trimmedName,
+    pathConfig: nextPath,
+  };
+  storageAdapter.saveState(nextProfile);
+  return nextProfile;
+}
+
 class LocalStorageAdapter implements StorageAdapter {
   loadState(): GuestAccountState {
     try {
@@ -71,36 +221,11 @@ class LocalStorageAdapter implements StorageAdapter {
         return fresh;
       }
       const parsed = JSON.parse(raw) as Partial<GuestAccountState>;
-      const defaults = createDefaultState();
-      const today = getLocalDateKey();
-      const rawGami = {
-        ...defaults.gamification,
-        ...(parsed.gamification || {}),
-      };
-      // Reset daily count if date rolled over
-      if (rawGami.dailyDate !== today) {
-        rawGami.dailyCount = 0;
-        rawGami.dailyDate = today;
+      const normalized = normalizeLoadedState(parsed);
+      if (normalized.mode === 'profile') {
+        upsertSavedProfile(normalized);
       }
-
-      return {
-        ...defaults,
-        ...parsed,
-        mode: parsed.mode === 'authenticated' ? 'authenticated' : 'guest',
-        pathConfig: {
-          ...defaults.pathConfig,
-          ...(parsed.pathConfig || {}),
-        },
-        progress: {
-          ...defaults.progress,
-          ...(parsed.progress || {}),
-          studiedSlugs: parsed.progress?.studiedSlugs || [],
-          drilledSlugs: parsed.progress?.drilledSlugs || {},
-          masteredKanaIds: parsed.progress?.masteredKanaIds || [],
-        },
-        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
-        gamification: rawGami,
-      };
+      return normalized;
     } catch {
       return createDefaultState();
     }
@@ -109,6 +234,9 @@ class LocalStorageAdapter implements StorageAdapter {
   saveState(state: GuestAccountState): void {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.mode === 'profile') {
+        upsertSavedProfile(state);
+      }
       window.dispatchEvent(new CustomEvent('kotobapath:state-changed'));
     } catch {
       // Ignore quota errors in restricted environments
@@ -116,7 +244,20 @@ class LocalStorageAdapter implements StorageAdapter {
   }
 
   resetState(): GuestAccountState {
+    const current = this.loadState();
     const fresh = createDefaultState();
+    if (current.mode === 'profile') {
+      const resetProfile: GuestAccountState = {
+        ...fresh,
+        sessionId: current.sessionId,
+        mode: 'profile',
+        displayName: current.displayName,
+        createdAt: current.createdAt,
+        pathConfig: current.pathConfig,
+      };
+      this.saveState(resetProfile);
+      return resetProfile;
+    }
     this.saveState(fresh);
     return fresh;
   }
@@ -181,7 +322,6 @@ const RANK_TITLES = [
 
 export function getLevelInfo(xp: number): LevelInfo {
   const safeXp = Math.max(0, xp);
-  // 120 XP per level for crisp early progression
   const xpPerLevel = 120;
   const level = Math.floor(safeXp / xpPerLevel) + 1;
   const currentLevelXp = safeXp % xpPerLevel;
