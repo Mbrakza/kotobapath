@@ -377,18 +377,16 @@ export function DrillPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-      {/* Top Session Header & Stepper Progress */}
       <div className="flex items-center gap-4">
         <button
           type="button"
           onClick={() => navigate(isMistakeMode ? '/mistakes' : `/study/${slug}`)}
           aria-label={isMistakeMode ? 'Kembali ke daftar salah' : 'Kembali ke materi'}
-          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 active:border-b-2"
+          className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:border-b-2"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {/* Chunky Stepper Progress Bar */}
         <div className="flex-1">
           <div className="h-4 w-full overflow-hidden rounded-full bg-slate-200 p-0.5">
             <div
@@ -402,7 +400,7 @@ export function DrillPage({
           type="button"
           onClick={() => setControlsOpen((o) => !o)}
           aria-expanded={controlsOpen}
-          className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap shrink-0"
+          className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 active:border-b-2 whitespace-nowrap shrink-0"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Atur Kuis</span>
@@ -410,8 +408,7 @@ export function DrillPage({
         </button>
       </div>
 
-      {/* Session Title & Accuracy Meta */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 tabular-nums">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600 tabular-nums">
         <h1 className="font-bold text-slate-900">{pageTitle}</h1>
         {questions.length > 0 && !isFinished && (
           <span>
@@ -420,10 +417,8 @@ export function DrillPage({
         )}
       </div>
 
-      {/* Collapsible Tofugu-style Control Panel */}
       {controlsOpen && (
-        <section className="mt-4 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5">
-          {/* Global toggles */}
+        <section className="mt-4 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900">
           <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-4">
             <button
               type="button"
@@ -466,7 +461,6 @@ export function DrillPage({
             )}
           </div>
 
-          {/* Tofugu-style Kana Row Tile Grid */}
           {isKana && (
             <div className="mt-4 space-y-4">
               <div>
@@ -557,7 +551,6 @@ export function DrillPage({
             </div>
           )}
 
-          {/* Chapter specific controls */}
           {chapter && (
             <div className="mt-4 space-y-4">
               <div>
@@ -617,7 +610,6 @@ export function DrillPage({
         </section>
       )}
 
-      {/* Empty State */}
       {questions.length === 0 && (
         <div className="mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-10 text-center">
           <h2 className="font-display text-xl font-bold text-slate-900">
@@ -649,7 +641,6 @@ export function DrillPage({
         </div>
       )}
 
-      {/* Session Finished Summary */}
       {isFinished && (
         <div className="animate-pop-in mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-orange-700 bg-orange-500 text-white">
@@ -693,7 +684,6 @@ export function DrillPage({
         </div>
       )}
 
-      {/* Active Quiz Card */}
       {currentQuestion && !isFinished && (
         <section
           className={`mt-6 rounded-2xl border-2 border-b-4 bg-white p-6 sm:p-8 transition-colors ${
@@ -731,7 +721,6 @@ export function DrillPage({
             )}
           </div>
 
-          {/* Canvas Writing Mode for Kana */}
           {isKana && kanaInputStyle === 'canvas' && kanaObj ? (
             <div className="my-6 text-center">
               <p className="text-sm font-semibold text-slate-600">
@@ -794,7 +783,6 @@ export function DrillPage({
             </div>
           ) : (
             <>
-              {/* Prompt Display */}
               <div className="my-8 flex flex-col items-center text-center">
                 {currentQuestion.mode === 'listening' ? (
                   <div className="flex flex-col items-center">
@@ -834,7 +822,6 @@ export function DrillPage({
                 )}
               </div>
 
-              {/* Input Area by Mode */}
               {(currentQuestion.mode === 'romaji-type' ||
                 currentQuestion.mode === 'conjugation') && (
                 <form
@@ -919,7 +906,6 @@ export function DrillPage({
 
               {currentQuestion.mode === 'word-builder' && currentQuestion.wordTokens && (
                 <div className="mx-auto max-w-xl space-y-4">
-                  {/* Assembled Answer Tray */}
                   <div className="min-h-[64px] rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 flex flex-wrap items-center gap-2">
                     {builtTokens.length === 0 ? (
                       <span className="text-xs font-medium text-slate-400">
@@ -942,7 +928,6 @@ export function DrillPage({
                     )}
                   </div>
 
-                  {/* Available Token Tiles */}
                   <div className="flex flex-wrap justify-center gap-2.5">
                     {currentQuestion.wordTokens.map((tok, tIdx) => {
                       const used = builtTokens.includes(tIdx);
@@ -991,7 +976,6 @@ export function DrillPage({
                 </div>
               )}
 
-              {/* Tactile Feedback Banner (Semantic Green / Red) */}
               {feedback !== 'idle' && (
                 <div
                   className={`animate-pop-in mt-6 rounded-2xl border-2 border-b-4 p-4 sm:p-5 ${

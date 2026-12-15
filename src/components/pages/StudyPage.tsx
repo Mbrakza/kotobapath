@@ -80,7 +80,6 @@ export function StudyPage({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10">
-      {/* Top Breadcrumb & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
@@ -114,13 +113,12 @@ export function StudyPage({
         </div>
       </div>
 
-      {/* Clean Chapter Header Card */}
-      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:flex-row md:items-end">
+      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="font-mono-tabular text-xs font-semibold text-slate-500">
             JLPT {chapter.level} · {chapter.unitTitle}
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
+          <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-slate-900">
             {chapter.title}
           </h1>
           <p className="mt-1.5 font-jp text-sm font-bold text-slate-700">
@@ -145,8 +143,7 @@ export function StudyPage({
         </button>
       </header>
 
-      {/* Kosakata Inti */}
-      <section className="mt-8">
+      <section className="mt-10">
         <div className="flex items-baseline justify-between">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Kosakata Bab {chapter.number}
@@ -160,7 +157,7 @@ export function StudyPage({
           {chapter.vocab.map((item) => (
             <div
               key={item.id}
-              className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"
+              className="flex items-start justify-between gap-3 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4 text-slate-900"
             >
               <div className="flex items-start gap-3">
                 <button
@@ -205,7 +202,6 @@ export function StudyPage({
         </div>
       </section>
 
-      {/* Bunpou / Tata Bahasa */}
       <section className="mt-10">
         <h2 className="font-display text-xl font-bold text-slate-900">
           Pola Kalimat Inti (Bunpou)
@@ -215,7 +211,7 @@ export function StudyPage({
           {chapter.grammar.map((g, idx) => (
             <div
               key={g.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900 sm:p-6"
             >
               <p className="text-xs font-bold text-slate-500 tabular-nums">
                 Pola {idx + 1} · {g.title}
@@ -260,7 +256,6 @@ export function StudyPage({
         </div>
       </section>
 
-      {/* Conjugation Reference if available */}
       {chapter.conjugations && chapter.conjugations.length > 0 && (
         <section className="mt-10">
           <h2 className="font-display text-xl font-bold text-slate-900">
@@ -270,7 +265,7 @@ export function StudyPage({
             {chapter.conjugations.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl border border-slate-200 bg-white p-4"
+                className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4 text-slate-900"
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                   <span>{c.targetForm}</span>
@@ -288,7 +283,6 @@ export function StudyPage({
         </section>
       )}
 
-      {/* Footer Prev/Next Navigation */}
       <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
         {prevChapter ? (
           <button
@@ -379,7 +373,6 @@ function KanaStudyView({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
@@ -404,12 +397,12 @@ function KanaStudyView({
         </button>
       </div>
 
-      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 md:flex-row md:items-end">
+      <header className="mt-6 flex flex-col justify-between gap-6 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="font-mono-tabular text-xs font-semibold text-slate-500">
             {isHiragana ? 'Tahap 1 · Aksara Dasar Jepang' : 'Tahap 2 · Aksara Kata Serapan'}
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
+          <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-slate-900">
             Materi {isHiragana ? 'Hiragana' : 'Katakana'}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-600">
@@ -431,10 +424,9 @@ function KanaStudyView({
         </button>
       </header>
 
-      {/* Main Split: Left Kana Keycaps + Right Inspector */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
             {[
               { id: 'gojuon' as const, label: '46 Huruf Dasar' },
               { id: 'dakuon' as const, label: 'Dakuon' },
@@ -452,8 +444,8 @@ function KanaStudyView({
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                   categoryTab === tab.id
                     ? isHiragana
-                      ? 'bg-orange-500 text-white shadow-xs'
-                      : 'bg-[#6B1AF6] text-white shadow-xs'
+                      ? 'bg-orange-500 text-white'
+                      : 'bg-[#6B1AF6] text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -464,7 +456,7 @@ function KanaStudyView({
 
           <div className="mt-5 space-y-5">
             {groupedByRow.map((group) => (
-              <div key={group.row} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div key={group.row} className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4 text-slate-900">
                 <p className="text-xs font-bold text-slate-500">{group.rowLabel}</p>
                 <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
                   {group.items.map((item) => {
@@ -499,9 +491,8 @@ function KanaStudyView({
           </div>
         </div>
 
-        {/* Sticky Right Character Inspector */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="sticky top-20 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900">
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div>
                 <p className="text-xs font-medium text-slate-500">{selectedChar.rowLabel}</p>
@@ -540,8 +531,7 @@ function KanaStudyView({
         </aside>
       </div>
 
-      {/* Huruf yang Sering Tertukar */}
-      <section className="mt-12 border-t border-slate-200 pt-8">
+      <section className="mt-14 border-t border-slate-200 pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900">
@@ -562,7 +552,7 @@ function KanaStudyView({
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {lookAlikes.map((pair) => (
-            <div key={pair.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div key={pair.id} className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900">
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-display text-base font-bold text-slate-900">
                   {pair.title}
@@ -589,15 +579,14 @@ function KanaStudyView({
         </div>
       </section>
 
-      {/* Extra Rules / Loanwords */}
       {script === 'hiragana' ? (
-        <section className="mt-10 border-t border-slate-200 pt-8">
+        <section className="mt-12 border-t border-slate-200 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Aturan Tambahan: Sokuon (っ) &amp; Vokal Panjang
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {HIRAGANA_SPECIAL_RULES.map((rule) => (
-              <div key={rule.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div key={rule.title} className="rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900">
                 <h3 className="text-sm font-bold text-slate-900">{rule.title}</h3>
                 <p className="mt-1 font-jp text-sm font-bold text-orange-600">
                   {rule.example}
@@ -610,7 +599,7 @@ function KanaStudyView({
           </div>
         </section>
       ) : (
-        <section className="mt-10 border-t border-slate-200 pt-8">
+        <section className="mt-12 border-t border-slate-200 pt-8">
           <h2 className="font-display text-xl font-bold text-slate-900">
             Kosakata Serapan Umum di Minna no Nihongo
           </h2>
@@ -618,7 +607,7 @@ function KanaStudyView({
             {KATAKANA_LOANWORDS.map((lw) => (
               <div
                 key={lw.id}
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4"
+                className="flex items-center justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-4 text-slate-900"
               >
                 <div>
                   <p className="font-jp text-base font-bold text-slate-900">{lw.katakana}</p>

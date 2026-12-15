@@ -86,6 +86,7 @@ class LocalStorageAdapter implements StorageAdapter {
       return {
         ...defaults,
         ...parsed,
+        mode: parsed.mode === 'authenticated' ? 'authenticated' : 'guest',
         pathConfig: {
           ...defaults.pathConfig,
           ...(parsed.pathConfig || {}),

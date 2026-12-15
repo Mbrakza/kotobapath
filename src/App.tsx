@@ -1,7 +1,27 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GuestAccountState, MistakeItem, UserPathConfig } from './types/curriculum';
-import { storageAdapter, upsertMistake } from './lib/storage/guestStorage';
+import {
+  createDefaultState,
+  storageAdapter,
+  upsertMistake,
+} from './lib/storage/guestStorage';
 import { navigate, parseRoute, usePathname } from './lib/router';
+import {
+  auth,
+  onAuthStateChanged,
+  signOutFirebase,
+  testFirestoreConnection,
+} from './lib/firebase/client';
+import {
+  clearMistakesInCloud,
+  deleteMistakeFromCloud,
+  loadAndMergeCloudAccount,
+  resetUserProgressInCloud,
+  syncDrilledSlugsToCloud,
+  syncPathConfigToCloud,
+  syncStudiedSlugsToCloud,
+  upsertMistakeToCloud,
+} from './lib/firebase/userSync';
 import { TopNav } from './components/layout/TopNav';
 import { SignInModal } from './components/auth/SignInModal';
 import { HomePage } from './components/pages/HomePage';
@@ -12,6 +32,24 @@ import { DrillPage } from './components/pages/DrillPage';
 import { MistakesPage } from './components/pages/MistakesPage';
 import { AccountPage } from './components/pages/AccountPage';
 
+const WELCOME_PROMPT_DISMISSED_KEY = 'kotobapath_guest_prompt_seen_v1';
+
+function hasDismissedWelcomePrompt(): boolean {
+  try {
+    return window.sessionStorage.getItem(WELCOME_PROMPT_DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markWelcomePromptDismissed(): void {
+  try {
+    window.sessionStorage.setItem(WELCOME_PROMPT_DISMISSED_KEY, '1');
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
 export default function App() {
   const pathname = usePathname();
   const route = parseRoute(pathname);
@@ -19,7 +57,11 @@ export default function App() {
   const [account, setAccount] = useState<GuestAccountState>(() =>
     storageAdapter.loadState()
   );
+  const [authReady, setAuthReady] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
+  const [isWelcomePrompt, setIsWelcomePrompt] = useState(false);
+  const accountRef = useRef<GuestAccountState>(account);
+  accountRef.current = account;
 
   const updateAccount = useCallback(
     (updater: (prev: GuestAccountState) => GuestAccountState) => {
@@ -32,6 +74,39 @@ export default function App() {
     []
   );
 
+  // Boot Firestore connection check & Auth readiness gate
+  useEffect(() => {
+    void testFirestoreConnection();
+
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser) {
+        // Already logged in -> never show welcome popup
+        setIsWelcomePrompt(false);
+        setSignInOpen(false);
+        try {
+          const merged = await loadAndMergeCloudAccount(
+            firebaseUser,
+            accountRef.current
+          );
+          setAccount(merged);
+          storageAdapter.saveState(merged);
+        } catch (err) {
+          console.error('Failed to sync cloud account on auth change:', err);
+        } finally {
+          setAuthReady(true);
+        }
+      } else {
+        setAuthReady(true);
+        if (!hasDismissedWelcomePrompt()) {
+          setIsWelcomePrompt(true);
+          setSignInOpen(true);
+        }
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     const onExternalChange = () => {
       setAccount(storageAdapter.loadState());
@@ -41,11 +116,45 @@ export default function App() {
       window.removeEventListener('kotobapath:state-changed', onExternalChange);
   }, []);
 
+  const handleOpenManualSignIn = () => {
+    setIsWelcomePrompt(false);
+    setSignInOpen(true);
+  };
+
+  const handleContinueAsGuest = () => {
+    markWelcomePromptDismissed();
+    setIsWelcomePrompt(false);
+    setSignInOpen(false);
+  };
+
+  const handleCloseSignInModal = () => {
+    if (isWelcomePrompt) {
+      markWelcomePromptDismissed();
+    }
+    setIsWelcomePrompt(false);
+    setSignInOpen(false);
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOutFirebase();
+      const guestFresh = createDefaultState();
+      storageAdapter.saveState(guestFresh);
+      setAccount(guestFresh);
+      markWelcomePromptDismissed();
+    } catch (err) {
+      console.error('Failed to sign out:', err);
+    }
+  };
+
   const handleCompleteOnboarding = (config: UserPathConfig) => {
-    updateAccount((prev) => ({
-      ...prev,
-      pathConfig: config,
-    }));
+    updateAccount((prev) => {
+      const next = { ...prev, pathConfig: config };
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void syncPathConfigToCloud(prev.uid, config);
+      }
+      return next;
+    });
   };
 
   const handleToggleStudied = (slug: string) => {
@@ -54,6 +163,11 @@ export default function App() {
       const studiedSlugs = exists
         ? prev.progress.studiedSlugs.filter((s) => s !== slug)
         : [...prev.progress.studiedSlugs, slug];
+
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void syncStudiedSlugsToCloud(prev.uid, studiedSlugs);
+      }
+
       return {
         ...prev,
         progress: {
@@ -65,26 +179,38 @@ export default function App() {
   };
 
   const handleToggleHints = () => {
-    updateAccount((prev) => ({
-      ...prev,
-      pathConfig: {
+    updateAccount((prev) => {
+      const nextConfig = {
         ...prev.pathConfig,
         showHints: !prev.pathConfig.showHints,
-      },
-    }));
+      };
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void syncPathConfigToCloud(prev.uid, nextConfig);
+      }
+      return {
+        ...prev,
+        pathConfig: nextConfig,
+      };
+    });
   };
 
   const handleUpdatePreferences = (patch: {
     showHints?: boolean;
     autoPlayAudio?: boolean;
   }) => {
-    updateAccount((prev) => ({
-      ...prev,
-      pathConfig: {
+    updateAccount((prev) => {
+      const nextConfig = {
         ...prev.pathConfig,
         ...patch,
-      },
-    }));
+      };
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void syncPathConfigToCloud(prev.uid, nextConfig);
+      }
+      return {
+        ...prev,
+        pathConfig: nextConfig,
+      };
+    });
   };
 
   const handleRecordResult = useCallback(
@@ -113,6 +239,16 @@ export default function App() {
             ? upsertMistake(prev.mistakes, mistake)
             : prev.mistakes;
 
+        if (prev.mode === 'authenticated' && prev.uid) {
+          void syncDrilledSlugsToCloud(prev.uid, updatedDrilled);
+          if (!isCorrect && mistake) {
+            const savedMistake = updatedMistakes.find((m) => m.id === mistake.id);
+            if (savedMistake) {
+              void upsertMistakeToCloud(prev.uid, savedMistake);
+            }
+          }
+        }
+
         return {
           ...prev,
           progress: {
@@ -127,29 +263,54 @@ export default function App() {
   );
 
   const handleRemoveMistake = (id: string) => {
-    updateAccount((prev) => ({
-      ...prev,
-      mistakes: prev.mistakes.filter((m) => m.id !== id),
-    }));
+    updateAccount((prev) => {
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void deleteMistakeFromCloud(prev.uid, id);
+      }
+      return {
+        ...prev,
+        mistakes: prev.mistakes.filter((m) => m.id !== id),
+      };
+    });
   };
 
   const handleClearAllMistakes = () => {
-    updateAccount((prev) => ({
-      ...prev,
-      mistakes: [],
-    }));
-  };
-
-  const handleLinkPreview = (email: string) => {
-    updateAccount((prev) => ({
-      ...prev,
-      mode: 'linked_preview',
-      email,
-    }));
+    updateAccount((prev) => {
+      if (prev.mode === 'authenticated' && prev.uid) {
+        void clearMistakesInCloud(
+          prev.uid,
+          prev.mistakes.map((m) => m.id)
+        );
+      }
+      return {
+        ...prev,
+        mistakes: [],
+      };
+    });
   };
 
   const handleResetAll = () => {
+    const prev = accountRef.current;
     const fresh = storageAdapter.resetState();
+    if (prev.mode === 'authenticated' && prev.uid) {
+      const preservedAuthState: GuestAccountState = {
+        ...fresh,
+        sessionId: prev.sessionId,
+        uid: prev.uid,
+        mode: 'authenticated',
+        displayName: prev.displayName,
+        email: prev.email,
+        photoURL: prev.photoURL,
+      };
+      storageAdapter.saveState(preservedAuthState);
+      setAccount(preservedAuthState);
+      void resetUserProgressInCloud(
+        prev.uid,
+        preservedAuthState,
+        prev.mistakes.map((m) => m.id)
+      );
+      return;
+    }
     setAccount(fresh);
   };
 
@@ -158,12 +319,13 @@ export default function App() {
       <TopNav
         currentPath={pathname}
         mistakeCount={account.mistakes.length}
-        onOpenSignIn={() => setSignInOpen(true)}
+        account={account}
+        onOpenSignIn={handleOpenManualSignIn}
       />
 
       <div className="flex-1">
         {route.name === 'home' && (
-          <HomePage account={account} onOpenSignIn={() => setSignInOpen(true)} />
+          <HomePage account={account} onOpenSignIn={handleOpenManualSignIn} />
         )}
         {route.name === 'onboarding' && (
           <OnboardingPage
@@ -198,7 +360,8 @@ export default function App() {
         {route.name === 'account' && (
           <AccountPage
             account={account}
-            onOpenSignIn={() => setSignInOpen(true)}
+            onOpenSignIn={handleOpenManualSignIn}
+            onSignOut={() => void handleSignOut()}
             onResetAll={handleResetAll}
           />
         )}
@@ -210,7 +373,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white"
+              className="btn-tactile mt-6 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2"
             >
               Buka Learning Path
             </button>
@@ -220,46 +383,51 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white py-6 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-          <span>KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4</span>
-          <div className="flex items-center gap-4">
+          <span className="font-medium text-slate-600">
+            KotobaPath · Belajar Bahasa Jepang Zero to JLPT N4
+          </span>
+          <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="hover:text-slate-900 hover:underline"
+              className="hover:text-slate-900 transition-colors"
             >
               Learning Path
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/hiragana')}
-              className="hover:text-slate-900 hover:underline"
+              className="hover:text-slate-900 transition-colors"
             >
               Hiragana
             </button>
             <button
               type="button"
               onClick={() => navigate('/study/katakana')}
-              className="hover:text-slate-900 hover:underline"
+              className="hover:text-slate-900 transition-colors"
             >
               Katakana
             </button>
             <button
               type="button"
               onClick={() => navigate('/account')}
-              className="hover:text-slate-900 hover:underline"
+              className="hover:text-slate-900 transition-colors"
             >
-              Status Guest &amp; Sync
+              Akun &amp; Sync
             </button>
           </div>
         </div>
       </footer>
 
-      <SignInModal
-        open={signInOpen}
-        onClose={() => setSignInOpen(false)}
-        account={account}
-        onLinkPreview={handleLinkPreview}
-      />
+      {authReady && (
+        <SignInModal
+          open={signInOpen}
+          isWelcomePrompt={isWelcomePrompt}
+          onClose={handleCloseSignInModal}
+          onContinueAsGuest={handleContinueAsGuest}
+          account={account}
+        />
+      )}
     </div>
   );
 }

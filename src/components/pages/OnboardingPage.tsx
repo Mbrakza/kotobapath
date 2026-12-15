@@ -35,12 +35,12 @@ export function OnboardingPage({ initialConfig, onComplete }: OnboardingPageProp
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-      <div className="flex items-center justify-between text-xs font-bold text-slate-600">
-        <span className="tabular-nums text-[#6B1AF6]">Langkah {step} dari 3</span>
+      <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+        <span className="font-mono-tabular text-slate-900">Langkah {step} dari 3</span>
         <button
           type="button"
           onClick={() => finishOnboarding('zero')}
-          className="text-slate-600 hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap"
+          className="text-slate-600 hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap"
         >
           Lewati / Mulai dari Nol
         </button>
@@ -54,7 +54,7 @@ export function OnboardingPage({ initialConfig, onComplete }: OnboardingPageProp
         />
       </div>
 
-      <div className="mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-6 sm:p-8">
+      <div className="mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-6 text-slate-900 sm:p-8">
         {step === 1 && (
           <div>
             <h1 className="font-display text-2xl font-bold text-slate-900">

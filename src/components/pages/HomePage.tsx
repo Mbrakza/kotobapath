@@ -24,6 +24,7 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
 
   const current = PREVIEW_KANA[idx];
   const hasOnboarded = account.pathConfig.onboardingCompleted;
+  const isAuthenticated = account.mode === 'authenticated' && Boolean(account.uid);
 
   const handleCheck = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,52 +47,58 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      {/* Hero Split */}
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+      {/* Clean Hero Split */}
       <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col justify-center lg:col-span-7">
-          <p className="text-sm font-semibold text-slate-500">
-            Zero to JLPT N4 · Mode Guest Aktif
+          <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-slate-500">
+            Zero to JLPT N4 · {isAuthenticated ? `Akun ${account.displayName}` : 'Mode Guest Aktif'}
           </p>
 
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 text-balance sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
             Belajar Bahasa Jepang Terstruktur, Cepat, dan Interaktif
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Mulai dari Hiragana dan Katakana ala kuis cepat Tofugu, lalu kuasai kosakata, tata bahasa, dan konjugasi Minna no Nihongo I &amp; II (Bab 1–50) tahap demi tahap.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => navigate(hasOnboarded ? '/path' : '/onboarding')}
-              className="btn-tactile inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-6 py-3 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-orange-500"
+              className="btn-tactile inline-flex items-center gap-2 rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-6 py-3 text-sm font-bold text-white hover:bg-orange-400 active:border-b-2 whitespace-nowrap shrink-0"
             >
-              <span>{hasOnboarded ? 'Lanjutkan Learning Path' : 'Mulai Belajar sebagai Guest'}</span>
+              <span>
+                {hasOnboarded
+                  ? 'Lanjutkan Learning Path'
+                  : isAuthenticated
+                  ? 'Mulai Belajar'
+                  : 'Mulai Belajar sebagai Guest'}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={() => navigate('/path')}
-              className="btn-tactile inline-flex items-center rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-5 py-3 text-sm font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap shrink-0"
+              className="btn-tactile inline-flex items-center rounded-xl border-2 border-b-4 border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap shrink-0"
             >
               Buka Peta Bab 1–50
             </button>
 
-            {!hasOnboarded && (
+            {!isAuthenticated && (
               <button
                 type="button"
                 onClick={onOpenSignIn}
-                className="text-sm font-semibold text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                className="px-2 text-sm font-semibold text-slate-600 hover:text-[#6B1AF6] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
               >
-                Sudah punya progres? Sign In
+                Masuk / Daftar dengan Google
               </button>
             )}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-6 text-xs font-medium text-slate-500 tabular-nums">
+          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-6 font-mono-tabular text-xs font-medium text-slate-500">
             <span>2 Aksara Kana + Goresan SVG</span>
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span>50 Bab Minna no Nihongo (N5 &amp; N4)</span>
@@ -100,10 +107,10 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
           </div>
         </div>
 
-        {/* Interactive Quiz Card */}
+        {/* Fun Interactive Quiz Card */}
         <div className="lg:col-span-5 flex flex-col">
           <div
-            className={`flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-b-4 bg-white transition-colors ${
+            className={`flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-b-4 bg-white text-slate-900 transition-colors ${
               feedback === 'correct'
                 ? 'border-emerald-500'
                 : feedback === 'wrong'
@@ -196,13 +203,13 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
       </section>
 
       {/* 4-Stage Learning Path Overview */}
-      <section className="mt-16 border-t border-slate-200 pt-12">
+      <section className="mt-20 border-t border-slate-200 pt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
               4 Tahap Kurikulum Terpadu
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1.5 text-sm text-slate-600">
               Setiap tahap memiliki materi terstruktur, audio pelafalan, dan papan latihan cepat.
             </p>
           </div>
@@ -260,7 +267,7 @@ export function HomePage({ account, onOpenSignIn }: HomePageProps) {
           ].map((stage) => (
             <div
               key={stage.num}
-              className="flex flex-col justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5"
+              className="flex flex-col justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

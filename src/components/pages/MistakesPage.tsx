@@ -17,13 +17,13 @@ export function MistakesPage({
   const { mistakes } = account;
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10">
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-12">
       <header className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-slate-500">
             Catatan Kesalahan Otomatis · Mode Guest
           </p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold text-slate-900">
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900">
             Latihan Ulang Item Salah
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-600">
@@ -32,7 +32,7 @@ export function MistakesPage({
         </div>
 
         {mistakes.length > 0 && (
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClearAllMistakes}
@@ -53,7 +53,7 @@ export function MistakesPage({
       </header>
 
       {mistakes.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center">
+        <div className="mt-8 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-10 text-center text-slate-900">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] text-white">
             <Check className="h-7 w-7" />
           </div>
@@ -76,7 +76,7 @@ export function MistakesPage({
           {mistakes.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-b-4 border-slate-200 bg-white p-5 text-slate-900 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-3.5">
                 {item.audioText && (

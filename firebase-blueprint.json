@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProgressProfile": {
+      "title": "UserProgressProfile",
+      "description": "Learning configuration, studied chapters, and drill statistics for a signed-in KotobaPath learner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Public display name shown in the learner profile."
+        },
+        "pathConfig": {
+          "type": "object",
+          "description": "User onboarding and learning preferences (onboardingCompleted, startingPoint, targetFocus, showHints, autoPlayAudio, recommendedSlug)."
+        },
+        "studiedSlugs": {
+          "type": "array",
+          "description": "List of studied topic slugs (max 60)."
+        },
+        "drilledSlugs": {
+          "type": "object",
+          "description": "Map of drilled topic slugs to attempts, correct count, and lastDrilledAt ISO timestamp."
+        },
+        "masteredKanaIds": {
+          "type": "array",
+          "description": "List of mastered kana identifiers (max 250)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "pathConfig",
+        "studiedSlugs",
+        "drilledSlugs",
+        "masteredKanaIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified user email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "MistakeRecord": {
+      "title": "MistakeRecord",
+      "description": "Individual missed drill item stored for focused review.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "enum": ["kana", "vocab", "grammar", "conjugation"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "promptSub": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "correctAnswer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "romaji": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "audioText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "wrongCount": {
+          "type": "number"
+        },
+        "lastMissedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "slug",
+        "category",
+        "prompt",
+        "correctAnswer",
+        "explanation",
+        "wrongCount",
+        "lastMissedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgressProfile" },
+      "description": "Owner-scoped learner profile, configuration, and progress summary."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document (email) strictly restricted to the owning verified user."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeRecord" },
+      "description": "Owner-scoped subcollection of missed drill items."
+    }
+  }
+}
