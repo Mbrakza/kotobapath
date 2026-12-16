@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { GuestAccountState, MistakeItem, UserPathConfig } from './types/curriculum';
 import {
   createDefaultState,
@@ -349,6 +350,7 @@ export default function App() {
         onContinueAsGuest={handleContinueAsGuest}
         account={account}
       />
+      <Analytics />
     </div>
   );
 }
