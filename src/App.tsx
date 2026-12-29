@@ -17,6 +17,8 @@ import { OnboardingPage } from './components/pages/OnboardingPage';
 import { PathPage } from './components/pages/PathPage';
 import { StudyPage } from './components/pages/StudyPage';
 import { DrillPage } from './components/pages/DrillPage';
+import { FlashcardPage } from './components/pages/FlashcardPage';
+import { WriteSentencePage } from './components/pages/WriteSentencePage';
 import { MistakesPage } from './components/pages/MistakesPage';
 import { AccountPage } from './components/pages/AccountPage';
 
@@ -271,6 +273,21 @@ export default function App() {
             onUpdatePreferences={handleUpdatePreferences}
           />
         )}
+        {route.name === 'flashcards' && (
+          <FlashcardPage
+            slug={route.slug}
+            account={account}
+            onRecordResult={handleRecordResult}
+            onToggleHints={handleToggleHints}
+          />
+        )}
+        {route.name === 'write' && (
+          <WriteSentencePage
+            slug={route.slug}
+            account={account}
+            onRecordResult={handleRecordResult}
+          />
+        )}
         {route.name === 'mistakes' && (
           <MistakesPage
             account={account}
@@ -315,6 +332,20 @@ export default function App() {
               className="hover:text-slate-900 transition-colors"
             >
               Learning Path
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/flashcards')}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Flashcard
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/write')}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Tulis Kalimat
             </button>
             <button
               type="button"

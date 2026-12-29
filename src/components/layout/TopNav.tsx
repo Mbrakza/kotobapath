@@ -18,6 +18,8 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
 
   const navItems = [
     { label: 'Alur Belajar', href: '/path' },
+    { label: 'Flashcard', href: '/flashcards' },
+    { label: 'Tulis Kalimat', href: '/write' },
     { label: 'Hiragana', href: '/study/hiragana' },
     { label: 'Katakana', href: '/study/katakana' },
     {
@@ -34,7 +36,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <a
           href="/"
           onClick={(e) => {
@@ -47,7 +49,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
           KotobaPath
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-5 text-sm font-semibold">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -94,7 +96,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-xl border-2 border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50"
+            className="inline-flex lg:hidden items-center justify-center rounded-xl border-2 border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-50"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -102,7 +104,7 @@ export function TopNav({ currentPath, mistakeCount, account, onOpenSignIn }: Top
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a

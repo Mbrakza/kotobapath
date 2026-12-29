@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Layers,
+  PenTool,
   Play,
   Volume2,
 } from 'lucide-react';
@@ -129,18 +131,36 @@ export function StudyPage({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate(`/drill/${chapter.slug}`)}
-          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-6 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap shrink-0 ${
-            isN5
-              ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
-              : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
-          }`}
-        >
-          <Play className="h-4 w-4" />
-          <span>Latih Materi Ini</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate(`/flashcards/${chapter.slug}`)}
+            className="btn-tactile inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+          >
+            <Layers className="h-4 w-4" />
+            <span>Flashcard</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(`/write/${chapter.slug}`)}
+            className="btn-tactile inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+          >
+            <PenTool className="h-4 w-4" />
+            <span>Tulis Kalimat</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(`/drill/${chapter.slug}`)}
+            className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-5 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap ${
+              isN5
+                ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+                : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
+            }`}
+          >
+            <Play className="h-4 w-4" />
+            <span>Latih Materi Ini</span>
+          </button>
+        </div>
       </header>
 
       <section className="mt-10">
@@ -410,18 +430,28 @@ function KanaStudyView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate(`/drill/${script}`)}
-          className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-6 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap shrink-0 ${
-            isHiragana
-              ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
-              : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
-          }`}
-        >
-          <Play className="h-4 w-4" />
-          <span>Latih Materi Ini</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate(`/flashcards/${script}`)}
+            className="btn-tactile inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+          >
+            <Layers className="h-4 w-4" />
+            <span>Flashcard</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(`/drill/${script}`)}
+            className={`btn-tactile inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-6 py-3 text-sm font-bold text-white active:border-b-2 whitespace-nowrap ${
+              isHiragana
+                ? 'border-orange-700 bg-orange-500 hover:bg-orange-400'
+                : 'border-[#5212C2] bg-[#6B1AF6] hover:bg-[#7A2FF8]'
+            }`}
+          >
+            <Play className="h-4 w-4" />
+            <span>Latih Materi Ini</span>
+          </button>
+        </div>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Check, Play, Search } from 'lucide-react';
+import { BookOpen, Check, Layers, PenTool, Play, Search } from 'lucide-react';
 import { ALL_CHAPTERS } from '../../data/chapters';
 import { ChapterData, GuestAccountState } from '../../types/curriculum';
 import { navigate } from '../../lib/router';
@@ -91,6 +91,54 @@ export function PathPage({ account }: PathPageProps) {
         >
           Lanjut ke Rekomendasi
         </button>
+      </section>
+
+      <section className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-orange-200 bg-orange-50/70 p-4 sm:p-5">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 text-white">
+              <Layers className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-base font-bold text-slate-900">
+                Mode Flashcard (Tebak Kartu)
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Uji hafalan Kana, kosakata, dan kalimat dengan kartu bolak-balik.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/flashcards')}
+            className="btn-tactile rounded-xl border-2 border-b-4 border-orange-700 bg-orange-500 px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-400 active:border-b-2 whitespace-nowrap shrink-0"
+          >
+            Buka
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-b-4 border-[#6B1AF6]/25 bg-[#6B1AF6]/6 p-4 sm:p-5">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] text-white">
+              <PenTool className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-base font-bold text-slate-900">
+                Belajar Nulis Kalimat
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Latihan ketik Hiragana otomatis &amp; kanvas tulis tangan per bab.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/write')}
+            className="btn-tactile rounded-xl border-2 border-b-4 border-[#5212C2] bg-[#6B1AF6] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#7A2FF8] active:border-b-2 whitespace-nowrap shrink-0"
+          >
+            Mulai
+          </button>
+        </div>
       </section>
 
       <section className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -214,19 +262,27 @@ export function PathPage({ account }: PathPageProps) {
                           )}% benar)`
                         : 'Siap dipelajari'}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => navigate(`/study/${kana.slug}`)}
-                        className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+                        className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
                       >
                         <BookOpen className="h-3.5 w-3.5" />
                         <span>Materi</span>
                       </button>
                       <button
                         type="button"
+                        onClick={() => navigate(`/flashcards/${kana.slug}`)}
+                        className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 active:border-b-2 whitespace-nowrap"
+                      >
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Flashcard</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => navigate(`/drill/${kana.slug}`)}
-                        className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-4 py-2 text-xs font-bold active:border-b-2 whitespace-nowrap ${kana.btnPrimary}`}
+                        className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-2 text-xs font-bold active:border-b-2 whitespace-nowrap ${kana.btnPrimary}`}
                       >
                         <Play className="h-3.5 w-3.5" />
                         <span>Latihan</span>
@@ -334,13 +390,36 @@ export function PathPage({ account }: PathPageProps) {
                             </p>
                           </div>
 
-                          <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-                            <span className="text-xs font-medium text-slate-500 tabular-nums">
-                              {drillStat
-                                ? `${drillStat.correct}/${drillStat.attempts} benar`
-                                : 'Belum dilatih'}
-                            </span>
-                            <div className="flex items-center gap-2">
+                          <div className="mt-5 border-t border-slate-100 pt-3.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-medium text-slate-500 tabular-nums">
+                                {drillStat
+                                  ? `${drillStat.correct}/${drillStat.attempts} benar`
+                                  : 'Belum dilatih'}
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => navigate(`/flashcards/${ch.slug}`)}
+                                  title="Latihan Flashcard"
+                                  className="btn-tactile inline-flex items-center gap-1 rounded-lg border-2 border-b-4 border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-orange-400 hover:bg-white hover:text-orange-600 active:border-b-2 whitespace-nowrap"
+                                >
+                                  <Layers className="h-3 w-3" />
+                                  <span>Flashcard</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => navigate(`/write/${ch.slug}`)}
+                                  title="Belajar Nulis Kalimat"
+                                  className="btn-tactile inline-flex items-center gap-1 rounded-lg border-2 border-b-4 border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-[#6B1AF6] hover:bg-white hover:text-[#6B1AF6] active:border-b-2 whitespace-nowrap"
+                                >
+                                  <PenTool className="h-3 w-3" />
+                                  <span>Tulis</span>
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="mt-2.5 grid grid-cols-2 gap-2">
                               <button
                                 type="button"
                                 onClick={() => navigate(`/study/${ch.slug}`)}

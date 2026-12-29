@@ -30,6 +30,8 @@ export interface ParsedRoute {
     | 'path'
     | 'study'
     | 'drill'
+    | 'flashcards'
+    | 'write'
     | 'mistakes'
     | 'account'
     | 'not-found';
@@ -41,6 +43,8 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (clean === '/') return { name: 'home' };
   if (clean === '/onboarding') return { name: 'onboarding' };
   if (clean === '/path') return { name: 'path' };
+  if (clean === '/flashcards') return { name: 'flashcards' };
+  if (clean === '/write') return { name: 'write' };
   if (clean === '/mistakes') return { name: 'mistakes' };
   if (clean === '/account') return { name: 'account' };
 
@@ -51,6 +55,14 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (clean.startsWith('/drill/')) {
     const slug = clean.slice('/drill/'.length);
     if (slug) return { name: 'drill', slug };
+  }
+  if (clean.startsWith('/flashcards/')) {
+    const slug = clean.slice('/flashcards/'.length);
+    if (slug) return { name: 'flashcards', slug };
+  }
+  if (clean.startsWith('/write/')) {
+    const slug = clean.slice('/write/'.length);
+    if (slug) return { name: 'write', slug };
   }
 
   return { name: 'not-found' };
